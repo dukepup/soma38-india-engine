@@ -1595,12 +1595,12 @@ ${itemsXml}
 
     const dateStr = birthData.date || birthData.birthDate;
     const timeStr = birthData.time || birthData.birthTime || "12:00:00";
-    const lat = birthData.latitude || 51.5074;
-    const lon = birthData.longitude || -0.1278;
+    const lat = birthData.latitude || 28.6139; // Default New Delhi, India for SOMA·38
+    const lon = birthData.longitude || 77.2090;
     const { utcDate, timezone } = resolveBirthUtcDate(dateStr, timeStr, {
       latitude: lat,
       longitude: lon,
-      city: birthData.birthCity || birthData.city
+      city: birthData.birthCity || birthData.city || "New Delhi, India"
     });
 
     const natalChart = castChart({
@@ -1651,12 +1651,18 @@ ${itemsXml}
         }
       }
 
+      // Default SOMA·38 India fallback if location is unspecified
+      if (!lat || !lon) {
+        lat = 28.6139;
+        lon = 77.2090;
+      }
+
       const updatedProfile = updateUserProfile(user.id, {
         birthDate: body.birthDate || body.date,
         birthTime: body.birthTime || body.time || "12:00",
-        birthCity: cityName,
-        latitude: lat || 51.5074,
-        longitude: lon || -0.1278
+        birthCity: cityName || "New Delhi, India",
+        latitude: lat,
+        longitude: lon
       });
 
       const dateStr = updatedProfile.birthDate;
@@ -2781,7 +2787,7 @@ ${itemsXml}
       }
 
       // 1. Razorpay UPI + Card Order Creation (if RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET are configured)
-      if (razorpayKeyId && razorpayKeySecret && body.gateway === "razorpay") {
+      if (razorpayKeyId && razorpayKeySecret && (body.gateway === "razorpay" || !body.gateway || body.gateway === "upi")) {
         try {
           const rzpAuth = Buffer.from(`${razorpayKeyId}:${razorpayKeySecret}`).toString("base64");
           const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
@@ -2818,17 +2824,22 @@ ${itemsXml}
         }
       }
 
-      // 2. Stripe INR Checkout Session (Supports UPI / Google Pay / Cards in India)
+      // 2. Stripe INR Checkout Session (Dynamic Payment Methods: UPI, GPay, Apple Pay, Cards)
       if (stripeKey) {
-        const paymentMethodsAttempts = [
-          ["card"]
+        // First try Dynamic Payment Methods (omits payment_method_types so Stripe auto-presents UPI, Google Pay, Apple Pay, Link, and Cards)
+        // Fall back to explicit ["card"] only if dynamic methods fail
+        const paymentOptionsAttempts = [
+          { name: "dynamic_methods", types: null },
+          { name: "card_fallback", types: ["card"] }
         ];
 
-        for (const methods of paymentMethodsAttempts) {
+        for (const opt of paymentOptionsAttempts) {
           try {
             const params = new URLSearchParams();
-            for (const m of methods) {
-              params.append("payment_method_types[]", m);
+            if (opt.types) {
+              for (const m of opt.types) {
+                params.append("payment_method_types[]", m);
+              }
             }
             params.append("mode", "payment");
             params.append("line_items[0][price_data][currency]", "inr");
@@ -2863,13 +2874,13 @@ ${itemsXml}
                 pendingCheckoutReadings.set(session.id, body.reading_state);
               }
               res.writeHead(200, { "Content-Type": "application/json" });
-              res.end(JSON.stringify({ checkout_url: session.url, session_id: session.id, reading_id: readingId, currency: "INR", amount: amount / 100, methods }));
+              res.end(JSON.stringify({ checkout_url: session.url, session_id: session.id, reading_id: readingId, currency: "INR", amount: amount / 100, mode: opt.name }));
               return;
             } else {
-              console.warn(`[STRIPE CHECKOUT INR] Method tier [${methods.join(", ")}] unavailable:`, session.error?.message);
+              console.warn(`[STRIPE CHECKOUT INR] Option [${opt.name}] unavailable:`, session.error?.message);
             }
           } catch (err) {
-            console.warn(`[STRIPE CHECKOUT INR] Network error for [${methods.join(", ")}]:`, err.message);
+            console.warn(`[STRIPE CHECKOUT INR] Network error for [${opt.name}]:`, err.message);
           }
         }
       }
