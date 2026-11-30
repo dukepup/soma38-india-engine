@@ -4962,11 +4962,23 @@
           <input type="date" id="birthDate">
         </div>
         <div class="form-group" style="margin-bottom: 0;">
-          <label for="birthTime" id="lblBirthTime">⏰ Time of Birth (जन्म समय)</label>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <label for="birthTime" id="lblBirthTime">⏰ Time of Birth (जन्म समय)</label>
+            <span style="font-size: 0.72rem; color: var(--gold-dark); font-weight: 600;">Optional</span>
+          </div>
           <input type="time" id="birthTime">
+          <div style="margin-top: 4px; display: flex; align-items: center; gap: 6px;">
+            <input type="checkbox" id="chkUnknownTime" onchange="window.toggleUnknownBirthTime(this.checked)" style="width: auto; cursor: pointer; accent-color: var(--kesari);">
+            <label for="chkUnknownTime" style="font-size: 0.74rem; color: var(--text-muted); cursor: pointer; user-select: none; margin: 0; line-height: 1.2;">
+              Don't know exact time? Use 12:00 PM Surya/Chandra chart (approx)
+            </label>
+          </div>
         </div>
         <div class="form-group" style="margin-bottom: 0;">
-          <label for="birthCity" id="lblBirthCity">📍 Place of Birth (जन्म स्थान)</label>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <label for="birthCity" id="lblBirthCity">📍 Place of Birth (जन्म स्थान)</label>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Default: India</span>
+          </div>
           <div class="city-autocomplete-wrapper">
             <div class="city-input-container">
               <input type="text" id="birthCity" placeholder="e.g. Mumbai, Delhi, Bengaluru, Pune, Jaipur, Lucknow" autocomplete="off">
@@ -12547,20 +12559,13 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   async function submitSaveChartFromProfile() {
     const birthDate = document.getElementById("chartBirthDate").value;
     const birthTime = document.getElementById("chartBirthTime").value || "12:00";
-    const birthCity = document.getElementById("chartBirthCity").value.trim();
+    const birthCity = document.getElementById("chartBirthCity").value.trim() || "New Delhi, India";
     const alertEl = document.getElementById("chartFormAlert");
     const btn = document.getElementById("btnSaveChartProfile");
 
     if (!birthDate) {
       if (alertEl) {
-        alertEl.innerText = "Por favor, introduza a sua data de nascimento.";
-        alertEl.style.display = "block";
-      }
-      return;
-    }
-    if (!birthCity) {
-      if (alertEl) {
-        alertEl.innerText = "Por favor, introduza a sua cidade de nascimento.";
+        alertEl.innerText = "Please enter your date of birth.";
         alertEl.style.display = "block";
       }
       return;
@@ -12570,7 +12575,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
 
     const resolved = (selectedChartCityData && selectedChartCityData.label && selectedChartCityData.label.toLowerCase().includes(birthCity.toLowerCase()))
       ? selectedChartCityData
-      : resolveCityData(birthCity);
+      : (typeof resolveCityData === "function" ? resolveCityData(birthCity) : { label: "New Delhi, India", latitude: 28.6139, longitude: 77.2090 });
 
     try {
       btn.innerText = "A calcular Mapa Astral...";
@@ -14522,8 +14527,22 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
     prefillStickyInputs();
   }
 
+  window.toggleUnknownBirthTime = function(isUnknown) {
+    const bTime = document.getElementById("birthTime");
+    if (bTime) {
+      if (isUnknown) {
+        bTime.value = "12:00";
+        bTime.disabled = true;
+        bTime.style.opacity = "0.6";
+      } else {
+        bTime.disabled = false;
+        bTime.style.opacity = "1";
+      }
+    }
+  };
+
   async function triggerStripeCheckout(plan) {
-    // Zero-friction guest checkout: no account creation or password step before paying via Apple Pay, Google Pay, MB WAY, Multibanco, or Card.
+    // Zero-friction guest checkout: no account creation or password step before paying via UPI, Google Pay, PhonePe, Cards, etc.
     localStorage.setItem("reset_pending_reading", JSON.stringify(activeChatState));
 
     try {
@@ -14541,6 +14560,33 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
       });
 
       const data = await res.json();
+      if (data.gateway === "razorpay" && data.order_id) {
+        if (!window.Razorpay) {
+          const script = document.createElement("script");
+          script.src = "https://checkout.razorpay.com/v1/checkout.js";
+          document.head.appendChild(script);
+          await new Promise(r => script.onload = r);
+        }
+        const rzp = new window.Razorpay({
+          key: data.razorpay_key_id,
+          amount: data.amount,
+          currency: data.currency || "INR",
+          name: "SOMA·38 (सोम·३८)",
+          description: data.title || "Sovereign Kundli Dossier",
+          order_id: data.order_id,
+          handler: function (response) {
+            window.location.href = `/?payment_status=true&reading_id=${encodeURIComponent(data.reading_id)}&plan=${encodeURIComponent(plan || "single")}`;
+          },
+          prefill: {
+            email: currentUser?.email || "",
+            contact: currentUser?.phone || ""
+          },
+          theme: { color: "#e85d04" }
+        });
+        rzp.open();
+        return;
+      }
+
       if (data.checkout_url) {
         window.location.href = data.checkout_url;
       } else {
