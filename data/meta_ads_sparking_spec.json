@@ -1,0 +1,110 @@
+{
+  "campaign": {
+    "name": "SOMA·38_India_MicroSpark_₹350/day",
+    "objective": "OUTCOME_TRAFFIC",
+    "status": "PAUSED",
+    "special_ad_categories": [],
+    "daily_budget": 35000,
+    "currency": "INR",
+    "created_at": "2026-11-30T23:34:38.978704+00:00"
+  },
+  "ad_set": {
+    "name": "India_Tier1_Metros_Reels_24-42",
+    "optimization_goal": "LANDING_PAGE_VIEWS",
+    "billing_event": "IMPRESSIONS",
+    "targeting": {
+      "age_min": 24,
+      "age_max": 42,
+      "genders": [
+        1,
+        2
+      ],
+      "geo_locations": {
+        "countries": [
+          "IN"
+        ],
+        "cities": [
+          {
+            "name": "Delhi NCR",
+            "key": "1062080"
+          },
+          {
+            "name": "Mumbai",
+            "key": "1062086"
+          },
+          {
+            "name": "Bengaluru",
+            "key": "1062078"
+          },
+          {
+            "name": "Hyderabad",
+            "key": "1062082"
+          },
+          {
+            "name": "Pune",
+            "key": "1062088"
+          },
+          {
+            "name": "Chennai",
+            "key": "1062079"
+          },
+          {
+            "name": "Kolkata",
+            "key": "1062084"
+          },
+          {
+            "name": "Ahmedabad",
+            "key": "1062077"
+          }
+        ]
+      },
+      "publisher_platforms": [
+        "instagram"
+      ],
+      "instagram_positions": [
+        "stream",
+        "story",
+        "explore"
+      ]
+    }
+  },
+  "creatives": [
+    {
+      "id": "spark_flow_01_urban_burnout",
+      "title": "Urban Corporate Burnout & 4 PM Dread",
+      "audience": "Corporate Tech & Startup Professionals (Ages 25–38)",
+      "video_asset": "C:\\Users\\bpupp\\Downloads\\RESET\\antigravity reset folder\\RESET India\\soma_india_engine\\public\\shorts\\soma38_flow_reel_urban_burnout_3am.mp4",
+      "primary_copy": "That sudden wave of exhaustion at 4 PM isn't laziness—it's your Moon squaring institutional overwork. Reveal your true Lahiri Sidereal Kundli and the exact Bach Flower Remedy that restores your boundaries in 60 seconds.",
+      "headline": "Why You're Exhausted at 4 PM (Not Laziness)",
+      "cta": "LEARN_MORE",
+      "destination_url": "https://soma38-india.onrender.com/?utm_source=meta_spark&utm_medium=reels&utm_campaign=burnout_3am"
+    },
+    {
+      "id": "spark_flow_03_inlaw_boundaries",
+      "title": "The Log Kya Kahenge Trap & In-Law Boundaries",
+      "audience": "Young Couples & Independent Women (Ages 24–36)",
+      "video_asset": "C:\\Users\\bpupp\\Downloads\\RESET\\antigravity reset folder\\RESET India\\soma_india_engine\\public\\shorts\\soma38_flow_reel_sacred_trust_puppet_strings.mp4",
+      "primary_copy": "32/36 Gunas in your Kundli won't save a marriage where outside relatives hold the puppet strings. Break free from ancestral guilt loops without family estrangement using Walnut + Centaury Pushpa Upaya.",
+      "headline": "Beyond 36 Gunas: Reclaim Your Boundary",
+      "cta": "GET_OFFER",
+      "destination_url": "https://soma38-india.onrender.com/?utm_source=meta_spark&utm_medium=reels&utm_campaign=inlaw_boundaries"
+    },
+    {
+      "id": "spark_validity_01_xray_remedies",
+      "title": "Astrology Without Remedies Is Just an MRI",
+      "audience": "Wellness Seekers & Anti-Superstition Skeptics (Ages 26–42)",
+      "video_asset": "C:\\Users\\bpupp\\Downloads\\RESET\\antigravity reset folder\\RESET India\\soma_india_engine\\public\\shorts\\validity_series\\validity_01_xray_not_fortune_telling_sovereign.mp4",
+      "primary_copy": "Diagnosing a planetary affliction without giving an energetic remedy is like giving an MRI scan without prescribing medicine. Stop spending ₹50,000 on unbuffered gemstones. Harley Street flower remedies meet Parashara.",
+      "headline": "Real Remedies vs. ₹50,000 Gemstone Rackets",
+      "cta": "LEARN_MORE",
+      "destination_url": "https://soma38-india.onrender.com/?utm_source=meta_spark&utm_medium=reels&utm_campaign=xray_remedy"
+    }
+  ],
+  "operational_notes": {
+    "daily_spend_cap_inr": 350,
+    "estimated_daily_reach": "3,200 – 8,500 qualified impressions",
+    "estimated_daily_profile_visits": "65 – 140 targeted visitors",
+    "projected_cost_per_visit_inr": "₹2.50 – ₹5.30",
+    "breakeven_target": "1 Sovereign Kundli Letter sale (₹499) per 1.4 days covers ad spend completely"
+  }
+}
