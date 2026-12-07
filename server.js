@@ -2067,9 +2067,9 @@ ${itemsXml}
       const isRealNameVal = (n) => n && typeof n === "string" && n.trim().length >= 2 && !["friend", "amigo", "amigo(a)", "user", "membro reset"].includes(n.trim().toLowerCase()) && !n.trim().toLowerCase().startsWith("user ");
       const userName = (isRealNameVal(body.user_name) ? body.user_name.trim() : null) || (isRealNameVal(authUser?.name) ? authUser.name.trim() : null) || (body.user_name?.trim()) || (authUser?.name?.trim()) || "Seeker";
       const horaryTime = body.horary_timestamp_utc ? new Date(body.horary_timestamp_utc) : new Date();
-      const currentLat = body.current_location?.latitude || body.birth_data?.latitude || 19.0760;
-      const currentLon = body.current_location?.longitude || body.birth_data?.longitude || 72.8777;
-      const currentCity = body.current_location?.city || body.birth_data?.city || "Mumbai";
+      const currentLat = body.current_location?.latitude || body.birth_data?.latitude || 28.6139;
+      const currentLon = body.current_location?.longitude || body.birth_data?.longitude || 77.2090;
+      const currentCity = body.current_location?.city || body.birth_data?.city || "New Delhi";
 
       const horaryChart = castChart({
         date: horaryTime,
@@ -2128,8 +2128,8 @@ ${itemsXml}
       // Pivot 1: 60-Second Triage delivers the Piercing Hook ("Diagnostic Mirror" Teaser) + Locked Dossier immediately on /api/generate-reading
       const isExplicitLetterRequest = body.request_final_letter !== false && url.pathname !== "/api/chat-message";
 
-      // --- CONTINUOUS INTERACTIVE CONSULTATION TURNS (When not paid and not requesting final letter) ---
-      if (!isPaid && !isExplicitLetterRequest && url.pathname !== "/api/unlock-reading") {
+      // --- CONTINUOUS INTERACTIVE CONSULTATION TURNS (Whenever not requesting final letter or hitting /api/chat-message) ---
+      if (!isExplicitLetterRequest && url.pathname !== "/api/unlock-reading") {
         const turnReply = await generateTurnResponse({
           turnIndex: userMessageCount,
           conversationHistory: conversationMessages,
@@ -2138,6 +2138,7 @@ ${itemsXml}
           horaryChart,
           natalChart,
           gestaltDiagnosis,
+          paymentStatus: isPaid,
           apiKey: GEMINI_API_KEY,
           userMemorySummary,
           contextType,
