@@ -10816,8 +10816,8 @@
       userMessagesCount: 0,
       maxTurns: randomMaxTurns,
       horaryTimestamp: "",
-      lat: 51.5074,
-      lon: -0.1278,
+      lat: 28.6139,
+      lon: 77.2090,
       birthData: null,
       letter: ""
     };
@@ -11506,14 +11506,14 @@
           reading_id: activeChatState.readingId,
           messages: activeChatState.messages,
           request_final_letter: true,
-          user_name: (currentUser?.name && !["Friend","Amigo(a)","User"].includes(currentUser.name)) 
+          user_name: (currentUser?.name && !["Friend","Amigo(a)","User","Seeker"].includes(currentUser.name)) 
             ? currentUser.name 
-            : (localStorage.getItem("reset_user_name") || (currentLang === 'pt' ? 'Amigo(a)' : 'Friend')),
+            : (localStorage.getItem("reset_user_name") || "Seeker"),
           horary_timestamp_utc: activeChatState.horaryTimestamp,
           current_location: {
-            latitude: selectedCityData?.latitude || activeChatState.lat || 51.5074,
-            longitude: selectedCityData?.longitude || activeChatState.lon || -0.1278,
-            city: selectedCityData?.label || document.getElementById("birthCity")?.value || ""
+            latitude: selectedCityData?.latitude || activeChatState.lat || 28.6139,
+            longitude: selectedCityData?.longitude || activeChatState.lon || 77.2090,
+            city: selectedCityData?.label || document.getElementById("birthCity")?.value || "New Delhi, India"
           },
           birth_data: activeChatState.birthData,
           language: currentLang,
@@ -11608,20 +11608,21 @@
     if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
 
     try {
-      const res = await fetch("/api/generate-reading", {
+      const res = await fetch("/api/chat-message", {
         method: "POST",
         headers,
         body: JSON.stringify({
           reading_id: activeChatState.readingId,
           messages: activeChatState.messages,
-          user_name: (currentUser?.name && !["Friend","Amigo(a)","User"].includes(currentUser.name)) 
+          request_final_letter: false,
+          user_name: (currentUser?.name && !["Friend","Amigo(a)","User","Seeker"].includes(currentUser.name)) 
             ? currentUser.name 
-            : (localStorage.getItem("reset_user_name") || (currentLang === 'pt' ? 'Amigo(a)' : 'Friend')),
+            : (localStorage.getItem("reset_user_name") || "Seeker"),
           horary_timestamp_utc: activeChatState.horaryTimestamp,
           current_location: {
-            latitude: selectedCityData?.latitude || activeChatState.lat || 51.5074,
-            longitude: selectedCityData?.longitude || activeChatState.lon || -0.1278,
-            city: selectedCityData?.label || document.getElementById("birthCity")?.value || ""
+            latitude: selectedCityData?.latitude || activeChatState.lat || 28.6139,
+            longitude: selectedCityData?.longitude || activeChatState.lon || 77.2090,
+            city: selectedCityData?.label || document.getElementById("birthCity")?.value || "New Delhi, India"
           },
           birth_data: activeChatState.birthData,
           language: currentLang,
@@ -11672,14 +11673,14 @@
       chatLoading.style.display = "none";
       chatInputRow.style.opacity = "1";
       chatInputRow.style.pointerEvents = "auto";
-      alert("Erro na consulta: " + err.message);
+      alert("Consultation error: " + err.message);
     }
   }
 
   function renderChatMessages() {
     const streamEl = document.getElementById("chatStream");
     if (!Array.isArray(activeChatState.messages)) activeChatState.messages = [];
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const userTurnCount = activeChatState.messages.filter(m => m.role === 'user').length;
     const isBlendReady = activeChatState.blendReady || userTurnCount >= 2;
     const isPaid = activeChatState.payment_status === true;
@@ -11695,7 +11696,7 @@
       } else {
         return `
           <div class="chat-msg chat-msg-asst">
-            <div class="chat-msg-badge">RESET</div>
+            <div class="chat-msg-badge">SOMA·38</div>
             <div class="chat-msg-body">${m.content}</div>
           </div>
         `;
@@ -11708,11 +11709,11 @@
         html += `
           <div class="chat-blend-card">
             <div class="chat-blend-header">
-              <span></span> <span>${t.chatBlendReadyTitle || "A Sua Fórmula Floral Personalizada"}</span>
+              <span></span> <span>${t.chatBlendReadyTitle || "Your Personalised Pushpa Upaya Flower Formula"}</span>
             </div>
-            <p>${t.chatBlendReadyDesc || "Identifiquei a raiz do seu atrito emocional e formulei uma sinergia botânica sob medida de Essências Florais de Bach para restabelecer o seu equilíbrio interior."}</p>
+            <p>${t.chatBlendReadyDesc || "We have mapped the root of your karmic & somatic friction and formulated a bespoke Bach Flower Pushpa Upaya synergy to restore inner equilibrium."}</p>
             <button type="button" class="btn-primary" style="width: auto; padding: 12px 28px; font-size: 0.95rem; font-weight: 700; margin: 0 auto; display: block;" onclick="handleChatUnlockClick()">
-              ${t.chatUnlockButton || "Revelar Fórmula Personalizada Agora"}
+              ${t.chatUnlockButton || "Reveal Full Dossier & Formula (₹299)"}
             </button>
           </div>
         `;
@@ -11721,40 +11722,40 @@
         html += `
           <div class="chat-unlocked-blend-card">
             <div class="chat-blend-header" style="color: var(--gold-dark);">
-              <span></span> <span>${t.chatUnlockedTitle || "A Sua Fórmula de Essências Florais de Bach (Desbloqueada)"}</span>
+              <span></span> <span>${t.chatUnlockedTitle || "Your Bach Flower Pushpa Upaya Formula (Unlocked)"}</span>
             </div>
             <p style="font-size: 0.92rem; color: var(--text-main); margin-bottom: 14px;">
-              ${t.chatUnlockedDesc || "A sua sinergia botânica personalizada calibrada para restaurar o seu bem-estar:"}
+              ${t.chatUnlockedDesc || "Your personalised botanical synergy calibrated to restore emotional clarity and somatic balance:"}
             </p>
             <div class="chat-formula-list">
               ${(activeChatState.formula && activeChatState.formula.length > 0) ? activeChatState.formula.map((e, idx) => `
                 <div class="chat-formula-essence-item">
                   <div style="font-weight: 700; font-size: 1rem; color: var(--text-main);">${idx + 1}. ${e.name} ${e.category ? `<span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 400;">(${e.category})</span>` : ''}</div>
-                  <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">${e.support || e.role || "Harmoniza e devolve o equilíbrio interior."}</div>
+                  <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">${e.support || e.role || "Harmonises the nervous system and restores inner sovereignty."}</div>
                 </div>
               `).join('') : `
                 <div style="font-size: 0.92rem; color: var(--text-main); line-height: 1.6; white-space: pre-line; background: var(--bg-surface); padding: 16px; border-radius: 10px; border: 1px solid var(--border);">
-                  ${activeChatState.letter || "Fórmula desbloqueada com sucesso."}
+                  ${activeChatState.letter || "Formula unlocked successfully."}
                 </div>
               `}
             </div>
 
             <div style="margin-top: 14px; padding: 12px 16px; background: rgba(16, 185, 129, 0.08); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2); font-size: 0.86rem; color: var(--text-main);">
-              <strong>Posologia:</strong> 4 gotas diretamente sob a língua, 4 vezes ao dia (especialmente ao acordar e antes de deitar). Frasco de 30ml com água pura e 20-30% brandy biológico (ou glicerina vegetal).
+              <strong>Dosage:</strong> 4 drops directly under the tongue, 4 times daily (especially upon waking and before sleep). Prepare in a 30ml amber dropper bottle with pure spring water and 20–30% vegetable glycerin or brandy.
             </div>
 
             <!-- EMAIL BOOKKEEPING DISPATCH -->
             <div class="email-bookkeeping-box">
               <div style="font-size: 0.92rem; font-weight: 600; color: var(--gold-dark); margin-bottom: 4px;">
-                ${t.sendEmailBookkeepingTitle || "Guardar Fórmula no seu Email (Arquivo & Farmácia)"}
+                ${t.sendEmailBookkeepingTitle || "Save Formula to Your Email (Archive & Pharmacy)"}
               </div>
               <p style="font-size: 0.83rem; color: var(--text-muted); margin: 0 0 10px 0;">
-                ${t.sendEmailBookkeepingDesc || "Receba a sua composição floral e o guia posológico detalhado diretamente no seu email de escolha para arquivo ou para levar à farmácia."}
+                ${t.sendEmailBookkeepingDesc || "Receive your floral formula and detailed dosage guide directly in your inbox for safekeeping or homeopathic pharmacy fulfilment."}
               </p>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <input type="email" id="txtChatFormulaEmail" value="${userEmailPrefill}" placeholder="O seu email de preferência..." style="flex: 1; min-width: 220px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--input-bg); color: var(--text-main); font-size: 0.88rem;" />
+                <input type="email" id="txtChatFormulaEmail" value="${userEmailPrefill}" placeholder="Your preferred email address..." style="flex: 1; min-width: 220px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--input-bg); color: var(--text-main); font-size: 0.88rem;" />
                 <button type="button" class="btn-primary" style="width: auto; padding: 9px 18px; font-size: 0.88rem;" id="btnSendChatFormulaEmail" onclick="sendFormulaEmailFromChat()">
-                  ${t.btnSendEmailFormula || "Enviar para o meu Email"}
+                  ${t.btnSendEmailFormula || "Send to My Email"}
                 </button>
               </div>
               <div id="chatEmailFeedback" style="font-size: 0.83rem; margin-top: 8px; display: none;"></div>
@@ -11785,18 +11786,18 @@
     const feedbackEl = document.getElementById("chatEmailFeedback");
     const btn = document.getElementById("btnSendChatFormulaEmail");
     const email = (inputEl ? inputEl.value.trim() : "") || currentUser?.email || "";
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     if (!email || !email.includes("@") || !email.includes(".")) {
       if (feedbackEl) {
         feedbackEl.style.display = "block";
         feedbackEl.style.color = "#ef4444";
-        feedbackEl.innerText = t.emailSentError || "Por favor introduza um endereço de email válido.";
+        feedbackEl.innerText = t.emailSentError || "Please enter a valid email address.";
       }
       return;
     }
 
-    if (btn) { btn.disabled = true; btn.innerText = t.emailSending || "A enviar..."; }
+    if (btn) { btn.disabled = true; btn.innerText = t.emailSending || "Sending..."; }
 
     try {
       const res = await fetch("/api/consultation/send-formula-email", {
@@ -11809,34 +11810,34 @@
           email,
           reading_id: activeChatState.readingId,
           language: currentLang,
-          name: currentUser?.name || "Friend",
+          name: currentUser?.name || "Seeker",
           formula: activeChatState.formula,
           letter: activeChatState.letter
         })
       });
 
       const data = await res.json();
-      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Enviar para o meu Email"; }
+      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Send to My Email"; }
 
       if (res.ok && data.success) {
         if (feedbackEl) {
           feedbackEl.style.display = "block";
           feedbackEl.style.color = "#10b981";
-          feedbackEl.innerHTML = `✓ ${data.message || (t.emailSentSuccess || "Fórmula enviada com sucesso para o seu email!")}`;
+          feedbackEl.innerHTML = `✓ ${data.message || (t.emailSentSuccess || "Formula sent successfully to your email!")}`;
         }
       } else {
         if (feedbackEl) {
           feedbackEl.style.display = "block";
           feedbackEl.style.color = "#ef4444";
-          feedbackEl.innerText = data.error || (t.emailSentError || "Erro ao enviar email.");
+          feedbackEl.innerText = data.error || (t.emailSentError || "Error sending email.");
         }
       }
     } catch (err) {
-      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Enviar para o meu Email"; }
+      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Send to My Email"; }
       if (feedbackEl) {
         feedbackEl.style.display = "block";
         feedbackEl.style.color = "#ef4444";
-        feedbackEl.innerText = err.message || (t.emailSentError || "Erro ao enviar email.");
+        feedbackEl.innerText = err.message || (t.emailSentError || "Error sending email.");
       }
     }
   }
@@ -11846,18 +11847,18 @@
     const feedbackEl = document.getElementById("letterEmailFeedback");
     const btn = document.getElementById("btnSendLetterFormulaEmail");
     const email = (inputEl ? inputEl.value.trim() : "") || currentUser?.email || "";
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     if (!email || !email.includes("@") || !email.includes(".")) {
       if (feedbackEl) {
         feedbackEl.style.display = "block";
         feedbackEl.style.color = "#ef4444";
-        feedbackEl.innerText = t.emailSentError || "Por favor introduza um endereço de email válido.";
+        feedbackEl.innerText = t.emailSentError || "Please enter a valid email address.";
       }
       return;
     }
 
-    if (btn) { btn.disabled = true; btn.innerText = t.emailSending || "A enviar..."; }
+    if (btn) { btn.disabled = true; btn.innerText = t.emailSending || "Sending..."; }
 
     try {
       const res = await fetch("/api/consultation/send-formula-email", {
@@ -11870,34 +11871,34 @@
           email,
           reading_id: activeChatState.readingId,
           language: currentLang,
-          name: currentUser?.name || "Friend",
+          name: currentUser?.name || "Seeker",
           formula: activeChatState.formula,
           letter: activeChatState.letter
         })
       });
 
       const data = await res.json();
-      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Enviar para o meu Email"; }
+      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Send to My Email"; }
 
       if (res.ok && data.success) {
         if (feedbackEl) {
           feedbackEl.style.display = "block";
           feedbackEl.style.color = "#10b981";
-          feedbackEl.innerHTML = `✓ ${data.message || (t.emailSentSuccess || "Fórmula enviada com sucesso para o seu email!")}`;
+          feedbackEl.innerHTML = `✓ ${data.message || (t.emailSentSuccess || "Formula sent successfully to your email!")}`;
         }
       } else {
         if (feedbackEl) {
           feedbackEl.style.display = "block";
           feedbackEl.style.color = "#ef4444";
-          feedbackEl.innerText = data.error || (t.emailSentError || "Erro ao enviar email.");
+          feedbackEl.innerText = data.error || (t.emailSentError || "Error sending email.");
         }
       }
     } catch (err) {
-      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Enviar para o meu Email"; }
+      if (btn) { btn.disabled = false; btn.innerText = t.btnSendEmailFormula || "Send to My Email"; }
       if (feedbackEl) {
         feedbackEl.style.display = "block";
         feedbackEl.style.color = "#ef4444";
-        feedbackEl.innerText = err.message || (t.emailSentError || "Erro ao enviar email.");
+        feedbackEl.innerText = err.message || (t.emailSentError || "Error sending email.");
       }
     }
   }
@@ -11918,8 +11919,8 @@
     readingId: "syn_chat_" + Date.now(),
     isPaid: false,
     synastryData: null,
-    nameA: "Você",
-    nameB: "Parceiro(a)"
+    nameA: "You",
+    nameB: "Partner"
   };
 
   function initBirthChartChat(chartData) {
@@ -11949,7 +11950,7 @@
       const bg = isUser ? "var(--accent)" : "rgba(212, 175, 55, 0.12)";
       const border = isUser ? "none" : "1px solid var(--gold-subtle)";
       const color = isUser ? "#fff" : "var(--text)";
-      const label = isUser ? (currentUser?.name || "Você") : "SOMA·38 Diagnostic Oracle";
+      const label = isUser ? (currentUser?.name || "You") : "SOMA·38 Diagnostic Oracle";
       const formatted = formatDossierHtml(m.content);
       return `<div style="align-self: ${align}; max-width: 86%; background: ${bg}; border: ${border}; color: ${color}; padding: 12px 16px; border-radius: 8px;">
         <div style="font-size: 0.74rem; font-weight: 700; color: ${isUser ? '#fef08a' : 'var(--gold-dark)'}; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">${label}</div>
@@ -11984,12 +11985,13 @@
       const headers = { "Content-Type": "application/json" };
       if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
 
-      const res = await fetch("/api/generate-reading", {
+      const res = await fetch("/api/chat-message", {
         method: "POST",
         headers,
         body: JSON.stringify({
           context_type: "birth_chart",
           chart_type: "natal",
+          request_final_letter: false,
           reading_id: birthChartChatState.readingId,
           messages: birthChartChatState.messages,
           message: text,
@@ -12022,7 +12024,7 @@
     } catch (err) {
       if (loading) loading.style.display = "none";
       if (sendBtn) sendBtn.disabled = false;
-      alert("Erro ao processar consulta: " + err.message);
+      alert("Error processing chart consultation: " + err.message);
     }
   }
 
@@ -12046,7 +12048,7 @@
     if (!confirmUse) return;
 
     const btn = document.getElementById("btnUnlockChartDossier");
-    if (btn) { btn.innerText = "✨ A Desbloquear..."; btn.disabled = true; }
+    if (btn) { btn.innerText = "✨ Unlocking..."; btn.disabled = true; }
 
     try {
       const res = await fetch("/api/user/use-unlock-credit", {
@@ -12067,8 +12069,8 @@
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        alert(data.error || "Não foi possível utilizar o crédito de desbloqueio.");
-        if (btn) { btn.innerText = "✨ Desbloquear Dossier Completo"; btn.disabled = false; }
+        alert(data.error || "Unable to apply unlock credit. Please try again.");
+        if (btn) { btn.innerText = "✨ Unlock Full Dossier"; btn.disabled = false; }
         return;
       }
 
@@ -12076,7 +12078,7 @@
       updateUnlocksBadge();
       birthChartChatState.isPaid = true;
 
-      if (btn) { btn.innerText = "✓ Dossier Desbloqueado"; btn.disabled = true; }
+      if (btn) { btn.innerText = "✓ Dossier Unlocked"; btn.disabled = true; }
 
       const dossierContainer = document.getElementById("chartDossierContainer");
       if (dossierContainer) {
@@ -12084,7 +12086,7 @@
         dossierContainer.innerHTML = `
           <div style="background: rgba(212, 175, 55, 0.08); border: 1.5px solid var(--gold-dark); border-radius: 8px; padding: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <span class="status-badge status-paid">✓ DOSSIER NATAL COMPLETO DESBLOQUEADO</span>
+              <span class="status-badge status-paid">✓ FULL NATAL DOSSIER UNLOCKED</span>
               <span style="font-size: 0.82rem; color: var(--gold-dark);">SOMA·38 Royal Patrika Protocol</span>
             </div>
             ${formatDossierHtml(data.letter)}
@@ -12095,14 +12097,14 @@
 
       birthChartChatState.messages.push({
         role: "assistant",
-        content: `**Dossier Natal Desbloqueado com Sucesso.**
+        content: `**Natal Dossier Unlocked Successfully.**
 
-A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada estão agora ativas abaixo e guardadas no seu Vault.`
+Your personalised Pushpa Upaya Bach Flower formula and deep karmic analysis are now active below and archived in your Vault.`
       });
       renderChartChatMessages();
     } catch (err) {
-      if (btn) { btn.innerText = "✨ Desbloquear Dossier Completo"; btn.disabled = false; }
-      alert("Erro ao desbloquear dossier: " + err.message);
+      if (btn) { btn.innerText = "✨ Unlock Full Dossier"; btn.disabled = false; }
+      alert("Error unlocking dossier: " + err.message);
     }
   }
 
@@ -12110,8 +12112,8 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
   function initSynastryChat(data, nameA, nameB) {
     if (!data) return;
     synastryChatState.synastryData = data;
-    synastryChatState.nameA = nameA || "Você";
-    synastryChatState.nameB = nameB || "Parceiro(a)";
+    synastryChatState.nameA = nameA || "You";
+    synastryChatState.nameB = nameB || "Partner";
     synastryChatState.readingId = "syn_chat_" + (currentUser?.id || "anon") + "_" + encodeURIComponent(nameB || "contact");
 
     if (synastryChatState.messages.length === 0) {
@@ -12133,7 +12135,7 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
       const bg = isUser ? "var(--accent)" : "rgba(168, 85, 247, 0.12)";
       const border = isUser ? "none" : "1px solid rgba(168, 85, 247, 0.4)";
       const color = isUser ? "#fff" : "var(--text)";
-      const label = isUser ? (currentUser?.name || "Você") : "SOMA·38 Synastry Oracle";
+      const label = isUser ? (currentUser?.name || "You") : "SOMA·38 Synastry Oracle";
       const formatted = formatDossierHtml(m.content);
       return `<div style="align-self: ${align}; max-width: 86%; background: ${bg}; border: ${border}; color: ${color}; padding: 12px 16px; border-radius: 8px;">
         <div style="font-size: 0.74rem; font-weight: 700; color: ${isUser ? '#fef08a' : '#c084fc'}; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">${label}</div>
@@ -12168,12 +12170,13 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
       const headers = { "Content-Type": "application/json" };
       if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
 
-      const res = await fetch("/api/generate-reading", {
+      const res = await fetch("/api/chat-message", {
         method: "POST",
         headers,
         body: JSON.stringify({
           context_type: "synastry",
           chart_type: "synastry",
+          request_final_letter: false,
           reading_id: synastryChatState.readingId,
           messages: synastryChatState.messages,
           message: text,
@@ -12212,7 +12215,7 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
     } catch (err) {
       if (loading) loading.style.display = "none";
       if (sendBtn) sendBtn.disabled = false;
-      alert("Erro ao processar sinastria: " + err.message);
+      alert("Error processing synastry consultation: " + err.message);
     }
   }
 
@@ -12236,7 +12239,7 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
     if (!confirmUse) return;
 
     const btn = document.getElementById("btnUnlockSynastryDossier");
-    if (btn) { btn.innerText = "✨ A Desbloquear..."; btn.disabled = true; }
+    if (btn) { btn.innerText = "✨ Unlocking..."; btn.disabled = true; }
 
     try {
       const res = await fetch("/api/user/use-unlock-credit", {
@@ -12261,8 +12264,8 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        alert(data.error || "Não foi possível utilizar o desbloqueio.");
-        if (btn) { btn.innerText = "✨ Desbloquear Dossier de Sinastria"; btn.disabled = false; }
+        alert(data.error || "Unable to apply unlock credit. Please try again.");
+        if (btn) { btn.innerText = "✨ Unlock Synastry Dossier"; btn.disabled = false; }
         return;
       }
 
@@ -12270,7 +12273,7 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
       updateUnlocksBadge();
       synastryChatState.isPaid = true;
 
-      if (btn) { btn.innerText = "✓ Dossier de Sinastria Desbloqueado"; btn.disabled = true; }
+      if (btn) { btn.innerText = "✓ Synastry Dossier Unlocked"; btn.disabled = true; }
 
       const dossierContainer = document.getElementById("synastryDossierContainer");
       if (dossierContainer) {
@@ -12278,7 +12281,7 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
         dossierContainer.innerHTML = `
           <div style="background: rgba(168, 85, 247, 0.08); border: 1.5px solid #a855f7; border-radius: 8px; padding: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <span class="status-badge status-paid">✓ DOSSIER DE SINASTRIA DESBLOQUEADO</span>
+              <span class="status-badge status-paid">✓ SYNASTRY DOSSIER UNLOCKED</span>
               <span style="font-size: 0.82rem; color: #a855f7;">${synastryChatState.nameA} × ${synastryChatState.nameB}</span>
             </div>
             ${formatDossierHtml(data.letter)}
@@ -12289,14 +12292,14 @@ A sua fórmula personalizada de Florais de Bach e análise cármica aprofundada 
 
       synastryChatState.messages.push({
         role: "assistant",
-        content: `**Dossier de Sinastria Desbloqueado com Sucesso.**
+        content: `**Synastry Dossier Unlocked Successfully.**
 
-A análise aprofundada da vossa dinâmica e o protocolo de Florais de Bach sinérgicos estão visíveis abaixo.`
+Your deep relationship analysis and joint Pushpa Upaya Bach Flower protocol are now active below.`
       });
       renderSynastryChatMessages();
     } catch (err) {
-      if (btn) { btn.innerText = "✨ Desbloquear Dossier de Sinastria"; btn.disabled = false; }
-      alert("Erro ao desbloquear sinastria: " + err.message);
+      if (btn) { btn.innerText = "✨ Unlock Synastry Dossier"; btn.disabled = false; }
+      alert("Error unlocking synastry dossier: " + err.message);
     }
   }
 
