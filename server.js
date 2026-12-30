@@ -2847,7 +2847,16 @@ ${itemsXml}
             params.append("line_items[0][price_data][unit_amount]", amount.toString());
             params.append("line_items[0][price_data][product_data][name]", title);
             params.append("line_items[0][price_data][product_data][description]", description);
+            params.append("line_items[0][price_data][product_data][images][0]", "https://soma38-india.onrender.com/soma38_logo_stacked.png");
             params.append("line_items[0][quantity]", "1");
+            params.append("allow_promotion_codes", "true");
+            params.append("payment_intent_data[statement_descriptor_suffix]", "SOMA38");
+            params.append(
+              "custom_text[submit][message]",
+              isPhysicalBottle
+                ? "Custom 30ml amber dropper bottle compounded with your 6 Bach Flower Essences — pan-India tracked delivery."
+                : "Instant SOMA·38 Sidereal Kundli, Gestalt Shadow & 6-Flower Pushpa Upaya unlock upon payment."
+            );
             const targetSuccessUrl = isPhysicalBottle
               ? `${baseUrl}/?session_id={CHECKOUT_SESSION_ID}&physical_order_success=true&reading_id=${encodeURIComponent(readingId)}&target=vault`
               : (isCreditsOnly
@@ -2860,16 +2869,42 @@ ${itemsXml}
               params.append("customer_email", authUser.email);
             }
 
-            const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+            const brandedParams = new URLSearchParams(params);
+            brandedParams.set("branding_settings[display_name]", "SOMA·38");
+            brandedParams.set("branding_settings[background_color]", "#fffdf7");
+            brandedParams.set("branding_settings[button_color]", "#e85d04");
+            brandedParams.set("branding_settings[border_style]", "rounded");
+            brandedParams.set("branding_settings[logo][type]", "url");
+            brandedParams.set("branding_settings[logo][url]", "https://soma38-india.onrender.com/soma38_logo_horizontal.png");
+            brandedParams.set("branding_settings[icon][type]", "url");
+            brandedParams.set("branding_settings[icon][url]", "https://soma38-india.onrender.com/soma38_logo_stacked.png");
+            brandedParams.set("expires_at", String(Math.floor(Date.now() / 1000) + 82800));
+            brandedParams.set("after_expiration[recovery][enabled]", "true");
+            brandedParams.set("after_expiration[recovery][allow_promotion_codes]", "true");
+
+            let stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
               method: "POST",
               headers: {
                 "Authorization": `Bearer ${stripeKey}`,
-                "Content-Type": "application/x-www-form-urlencoded"
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Stripe-Version": "2025-09-30.clover"
               },
-              body: params.toString()
+              body: brandedParams.toString()
             });
 
-            const session = await stripeRes.json();
+            let session = await stripeRes.json();
+            if (!stripeRes.ok || !session.url) {
+              console.warn(`[STRIPE CHECKOUT INR] Branded+recovery attempt failed for [${opt.name}], falling back:`, session.error?.message);
+              stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+                method: "POST",
+                headers: {
+                  "Authorization": `Bearer ${stripeKey}`,
+                  "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: params.toString()
+              });
+              session = await stripeRes.json();
+            }
             if (session.url) {
               if (body.reading_state && session.id) {
                 pendingCheckoutReadings.set(session.id, body.reading_state);
