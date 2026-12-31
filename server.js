@@ -2865,8 +2865,15 @@ ${itemsXml}
             params.append("success_url", targetSuccessUrl);
             params.append("cancel_url", `${baseUrl}/?canceled=true`);
             params.append("client_reference_id", readingId);
-            if (authUser?.email && authUser.email.includes("@") && !authUser.email.endsWith(".reset")) {
-              params.append("customer_email", authUser.email);
+            const candidateEmail = (
+              authUser?.email && !authUser.email.endsWith(".reset")
+                ? authUser.email
+                : body.email || body.customer_email || body.reading_state?.email || ""
+            )
+              .toString()
+              .trim();
+            if (candidateEmail && candidateEmail.includes("@")) {
+              params.append("customer_email", candidateEmail);
             }
 
             const brandedParams = new URLSearchParams(params);
