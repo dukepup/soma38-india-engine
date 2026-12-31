@@ -487,7 +487,7 @@ const server = http.createServer(async (req, res) => {
     if (fs.existsSync(filePath)) {
       res.writeHead(200, {
         "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=3600"
+        "Cache-Control": "no-cache, must-revalidate"
       });
       if (req.method === "HEAD") {
         res.end();
@@ -766,7 +766,7 @@ ${itemsXml}
   }
 
   // Serve static images, CSVs, and media assets
-  if ((req.method === "GET" || req.method === "HEAD") && (url.pathname.endsWith(".jpg") || url.pathname.endsWith(".jpeg") || url.pathname.endsWith(".png") || url.pathname.endsWith(".svg") || url.pathname.endsWith(".webp") || url.pathname.endsWith(".ico") || url.pathname.endsWith(".csv"))) {
+  if ((req.method === "GET" || req.method === "HEAD") && (url.pathname.endsWith(".jpg") || url.pathname.endsWith(".jpeg") || url.pathname.endsWith(".png") || url.pathname.endsWith(".svg") || url.pathname.endsWith(".webp") || url.pathname.endsWith(".ico") || url.pathname.endsWith(".csv") || url.pathname.endsWith(".js") || url.pathname.endsWith(".css"))) {
     const safePath = path.normalize(url.pathname).replace(/^(\.\.[\/\\])+/, "");
     const assetPath = path.join(__dirname, "public", safePath);
     if (fs.existsSync(assetPath)) {
@@ -778,11 +778,13 @@ ${itemsXml}
         ".svg": "image/svg+xml",
         ".webp": "image/webp",
         ".ico": "image/x-icon",
-        ".csv": "text/csv; charset=utf-8"
+        ".csv": "text/csv; charset=utf-8",
+        ".js": "application/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8"
       };
       res.writeHead(200, {
         "Content-Type": mimeTypes[ext] || "application/octet-stream",
-        "Cache-Control": "public, max-age=86400"
+        "Cache-Control": (ext === ".js" || ext === ".css") ? "public, max-age=60" : "public, max-age=86400"
       });
       if (req.method === "HEAD") {
         res.end();
@@ -1740,7 +1742,7 @@ ${itemsXml}
       const name = (body.name || "Pessoa").trim();
       const dateStr = (body.birthDate || body.date || "").trim();
       const timeStr = (body.birthTime || body.time || "12:00").trim();
-      const city = (body.birthCity || body.city || "Lisboa").trim();
+      const city = (body.birthCity || body.city || "New Delhi").trim();
       let lat = (typeof body.latitude === "number" && !isNaN(body.latitude)) ? body.latitude : (parseFloat(body.latitude) || 38.7223);
       let lon = (typeof body.longitude === "number" && !isNaN(body.longitude)) ? body.longitude : (parseFloat(body.longitude) || -9.1393);
 
@@ -2427,7 +2429,7 @@ ${itemsXml}
       const authUser = getAuthUser(req);
       const targetEmail = (body.email || authUser?.email || "").trim().toLowerCase();
       const userName = body.name || authUser?.name || "Friend";
-      const lang = body.language || "pt";
+      const lang = body.language || "en";
 
       if (!targetEmail || !targetEmail.includes("@") || !targetEmail.includes(".")) {
         res.writeHead(400, { "Content-Type": "application/json" });
@@ -2957,7 +2959,7 @@ ${itemsXml}
       const senderName = (body.name || authUser?.name || "Visitante").trim();
       const subject = (body.subject || "Pedido ao Gabinete de Privacidade").trim();
       const message = (body.message || body.text || "").trim();
-      const language = body.language || "pt";
+      const language = body.language || "en";
 
       if (!senderEmail || !senderEmail.includes("@") || !message) {
         res.writeHead(400, { "Content-Type": "application/json" });
@@ -3001,7 +3003,7 @@ ${itemsXml}
       const senderName = (body.from_name || body.name || senderEmail.split("@")[0] || "Titular dos Dados").trim();
       const subject = (body.subject || "Inbound Email privacidade@resetbase.pt").trim();
       const message = (body.text || body.body || body.message || body.html || "").trim();
-      const language = body.language || "pt";
+      const language = body.language || "en";
 
       console.log(`[LEGAL INBOUND] ✉️ Inbound email to privacidade@resetbase.pt from: ${senderEmail}`);
 

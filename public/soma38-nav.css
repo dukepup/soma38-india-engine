@@ -1,0 +1,327 @@
+/* SOMA·38 Unified 4-Pillar Navigation Bar & Viewport-Aware Popovers */
+:root {
+  --soma-nav-bg-surface: var(--bg-surface, #ffffff);
+  --soma-nav-bg-elevated: var(--bg-elevated, #fff8ed);
+  --soma-nav-text-main: var(--text-main, #1b2436);
+  --soma-nav-text-muted: var(--text-muted, #5a4e40);
+  --soma-nav-border: var(--border, #eddcc4);
+  --soma-nav-border-subtle: var(--border-subtle, #f2cfa0);
+  --soma-nav-kesari: var(--kesari, #e85d04);
+  --soma-nav-kumkum: var(--kumkum, #9e1b32);
+  --soma-nav-gold-dark: var(--gold-dark, #9e1b32);
+  --soma-nav-hover-bg: var(--vault-need-bg, #fff1dc);
+}
+
+[data-theme="dark"] {
+  --soma-nav-bg-surface: var(--bg-surface, #0f172a);
+  --soma-nav-bg-elevated: var(--bg-elevated, #16223b);
+  --soma-nav-text-main: var(--text-main, #f8f3e8);
+  --soma-nav-text-muted: var(--text-muted, #cbd5e1);
+  --soma-nav-border: var(--border, #293958);
+  --soma-nav-border-subtle: var(--border-subtle, #3b4f75);
+  --soma-nav-kesari: var(--kesari, #f59e0b);
+  --soma-nav-kumkum: var(--kumkum, #fbbf24);
+  --soma-nav-gold-dark: var(--gold-dark, #fbbf24);
+  --soma-nav-hover-bg: var(--vault-need-bg, #1e2f52);
+}
+
+.soma38-shared-nav.nav-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  max-width: 1120px;
+  width: calc(100% - 32px);
+  margin: 12px auto 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--soma-nav-bg-surface) 93%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid var(--soma-nav-border);
+  border-top: 3px solid var(--soma-nav-kesari);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(158, 27, 50, 0.08), 0 2px 6px rgba(232, 93, 4, 0.06);
+  transition: border-color 0.25s, background 0.25s;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', -apple-system, sans-serif;
+}
+
+.soma38-shared-nav .nav-brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.soma38-shared-nav .nav-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.soma38-shared-nav .nav-logo:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+.soma38-shared-nav .nav-logo-img {
+  height: 42px;
+  width: auto;
+  max-width: 195px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(212, 168, 83, 0.25));
+}
+[data-theme="dark"] .soma38-shared-nav .nav-logo-img {
+  filter: drop-shadow(0 2px 14px rgba(251, 191, 36, 0.45)) brightness(1.08);
+}
+
+.soma38-shared-nav .nav-center-pillars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--soma-nav-bg-elevated);
+  border: 1px solid var(--soma-nav-border);
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.soma38-shared-nav .nav-trigger-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--soma-nav-text-main);
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+.soma38-shared-nav .nav-trigger-btn:hover,
+.soma38-shared-nav .nav-trigger-btn.active-pillar {
+  background: var(--soma-nav-bg-surface);
+  border-color: var(--soma-nav-border-subtle);
+  color: var(--soma-nav-kumkum);
+  box-shadow: 0 2px 8px rgba(158, 27, 50, 0.08);
+}
+[data-theme="dark"] .soma38-shared-nav .nav-trigger-btn:hover,
+[data-theme="dark"] .soma38-shared-nav .nav-trigger-btn.active-pillar {
+  color: var(--soma-nav-gold-dark);
+}
+
+.soma38-shared-nav .nav-caret {
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+.soma38-shared-nav .nav-popover-panel {
+  margin: 0;
+  padding: 10px;
+  min-width: 300px;
+  max-width: min(360px, calc(100vw - 24px));
+  background: var(--soma-nav-bg-surface);
+  color: var(--soma-nav-text-main);
+  border: 1.5px solid var(--soma-nav-border);
+  border-top: 3px solid var(--soma-nav-kesari);
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(24, 40, 72, 0.18), 0 4px 12px rgba(158, 27, 50, 0.08);
+  inset: auto;
+}
+[data-theme="dark"] .soma38-shared-nav .nav-popover-panel {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.soma38-shared-nav .nav-popover-panel:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+@supports (position-area: block-end span-inline-end) {
+  .soma38-shared-nav .nav-popover-panel {
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    margin-block-start: 8px;
+  }
+}
+@supports not (position-area: block-end span-inline-end) {
+  .soma38-shared-nav .nav-popover-panel {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+.soma38-shared-nav .nav-popover-header {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soma-nav-gold-dark);
+  padding: 6px 12px 4px;
+  border-bottom: 1px solid var(--soma-nav-border);
+  margin-bottom: 4px;
+}
+
+.soma38-shared-nav .nav-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  color: var(--soma-nav-text-main);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  font-family: inherit;
+}
+.soma38-shared-nav .nav-dropdown-item:hover {
+  background: var(--soma-nav-hover-bg);
+  border-color: var(--soma-nav-border-subtle);
+  transform: translateX(2px);
+}
+.soma38-shared-nav .nav-dropdown-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--soma-nav-bg-elevated);
+  border: 1px solid var(--soma-nav-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.soma38-shared-nav .nav-dropdown-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.soma38-shared-nav .nav-dropdown-title {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--soma-nav-text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.soma38-shared-nav .nav-dropdown-desc {
+  font-size: 0.75rem;
+  color: var(--soma-nav-text-muted);
+  line-height: 1.38;
+  font-weight: 500;
+}
+
+.soma38-shared-nav .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.soma38-shared-nav .controls-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.soma38-shared-nav .lang-select {
+  background: var(--soma-nav-bg-elevated);
+  border: 1px solid var(--soma-nav-border);
+  color: var(--soma-nav-text-main);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  width: auto;
+  font-family: inherit;
+}
+.soma38-shared-nav .btn-theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--soma-nav-border);
+  background: var(--soma-nav-bg-elevated);
+  color: var(--soma-nav-text-main);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+.soma38-shared-nav .btn-theme-toggle:hover {
+  background: var(--soma-nav-hover-bg);
+  transform: rotate(15deg);
+}
+.soma38-shared-nav .btn-nav {
+  background: var(--soma-nav-bg-elevated);
+  border: 1px solid var(--soma-nav-border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--soma-nav-text-main);
+  text-decoration: none;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.soma38-shared-nav .btn-nav:hover {
+  background: var(--soma-nav-hover-bg);
+  border-color: var(--soma-nav-kesari);
+  color: var(--soma-nav-gold-dark);
+  transform: translateY(-1px);
+}
+.soma38-shared-nav .btn-nav-primary {
+  background: linear-gradient(135deg, #ff7b00 0%, #d9381e 55%, #9e1b32 100%);
+  color: #ffffff !important;
+  border-color: #f48c06;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(217, 56, 30, 0.28);
+}
+.soma38-shared-nav .btn-nav-primary:hover {
+  background: linear-gradient(135deg, #ff9500 0%, #e8481d 55%, #b5173a 100%);
+  border-color: #fbbf24;
+  transform: translateY(-1px);
+}
+.soma38-shared-nav .btn-mobile-menu {
+  display: none;
+  background: var(--soma-nav-bg-elevated);
+  border: 1px solid var(--soma-nav-border);
+  color: var(--soma-nav-text-main);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+}
+
+@media (max-width: 960px) {
+  .soma38-shared-nav .nav-center-pillars {
+    display: none;
+  }
+  .soma38-shared-nav .btn-mobile-menu {
+    display: inline-flex;
+  }
+}

@@ -3415,121 +3415,126 @@
   </div>
 </div>
 
-<nav class="nav-bar" aria-label="Primary SOMA·38 Navigation">
+<nav class="nav-bar soma38-shared-nav" aria-label="Primary SOMA·38 Navigation">
   <div class="nav-brand-cluster">
     <a href="/" class="nav-logo" aria-label="SOMA·38 (सोम·३८) Home">
       <img src="/soma38_logo_horizontal.png" alt="SOMA·38 (सोम·३८)" class="nav-logo-img">
     </a>
   </div>
 
-  <!-- CENTER: NESTLED POPOVER PILLARS (Organized & Scoped per Context) -->
+  <!-- CENTER: NESTLED POPOVER PILLARS -->
   <div class="nav-center-pillars">
     <!-- Pillar 1: Direct Consultation Workspace -->
     <button type="button" class="nav-trigger-btn active-pillar" id="btnNavConsultPillar" onclick="showNewConsultationView()">
-      <span>✨ Free Reading</span>
+      <span id="navTxtPillarFree">✨ Free Reading</span>
     </button>
 
-    <!-- Pillar 2: Kundli & Synastry Group (Popover Button Group) -->
+    <!-- Pillar 2: Kundli & Synastry Group -->
     <button type="button" class="nav-trigger-btn" id="triggerNavKundli" popovertarget="navMenuKundli">
-      <span>🪐 Kundli &amp; Match</span>
+      <span id="navTxtPillarKundli">🪐 Kundli &amp; Match</span>
       <span class="nav-caret" aria-hidden="true">▾</span>
     </button>
     <div id="navMenuKundli" popover="auto" class="nav-popover-panel">
-      <div class="nav-popover-header">Sidereal Jyotish &amp; Synastry</div>
+      <div class="nav-popover-header" id="navHdrKundli">Sidereal Jyotish &amp; Synastry</div>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuKundli')?.hidePopover?.(); showChartSection()">
         <span class="nav-dropdown-icon">🪐</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">My Janma Kundli &amp; Graha Wheel</span>
-          <span class="nav-dropdown-desc">True Lahiri Sidereal Rashi, 27 Nakshatras &amp; Active Transits</span>
+          <span class="nav-dropdown-title" id="navTxtChartTitle">My Janma Kundli &amp; Graha Wheel</span>
+          <span class="nav-dropdown-desc" id="navTxtChartDesc">True Lahiri Sidereal Rashi, 27 Nakshatras &amp; Active Transits</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" id="btnNavSynastry" onclick="document.getElementById('navMenuKundli')?.hidePopover?.(); showSynastryView()">
         <span class="nav-dropdown-icon">💍</span>
         <span class="nav-dropdown-text">
           <span class="nav-dropdown-title" id="txtNavSynastry">Kundli Match &amp; Synastry</span>
-          <span class="nav-dropdown-desc">Dual Bi-Wheel Compatibility, Moon-to-Moon &amp; Rishta Alchemy</span>
+          <span class="nav-dropdown-desc" id="navTxtSynastryDesc">Dual Bi-Wheel Compatibility, Moon-to-Moon &amp; Rishta Alchemy</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" id="btnNavProfile" onclick="document.getElementById('navMenuKundli')?.hidePopover?.(); showProfileHubView()">
         <span class="nav-dropdown-icon">👥</span>
         <span class="nav-dropdown-text">
           <span class="nav-dropdown-title" id="txtNavProfile">My Kundli Hub &amp; Saved Charts</span>
-          <span class="nav-dropdown-desc">Manage Family, Partner &amp; Personal Birth Profiles</span>
+          <span class="nav-dropdown-desc" id="navTxtProfileDesc">Manage Family, Partner &amp; Personal Birth Profiles</span>
         </span>
       </button>
     </div>
 
-    <!-- Pillar 3: Flower Remedies & Personal Vault (Popover Button Group) -->
+    <!-- Pillar 3: Flower Remedies & Personal Vault -->
     <button type="button" class="nav-trigger-btn" id="triggerNavRemedies" popovertarget="navMenuRemedies">
-      <span>🌸 Remedies &amp; Vault</span>
+      <span id="navTxtPillarRemedies">🌸 Remedies &amp; Vault</span>
       <span class="badge-status badge-present" style="padding: 1px 7px; font-size: 0.72rem;" id="navVaultPillBadge">0</span>
       <span class="nav-caret" aria-hidden="true">▾</span>
     </button>
     <div id="navMenuRemedies" popover="auto" class="nav-popover-panel">
-      <div class="nav-popover-header">38 Natural Pushpa Upaya</div>
+      <div class="nav-popover-header" id="navHdrRemedies">38 Natural Pushpa Upaya</div>
       <button type="button" class="nav-dropdown-item" id="btnNavVault" onclick="document.getElementById('navMenuRemedies')?.hidePopover?.(); showVaultView()">
         <span class="nav-dropdown-icon">🌸</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title"><span id="txtNavVault">My Flower Remedies</span> (<span id="vaultCount">0</span>)</span>
-          <span class="nav-dropdown-desc">Permanent Vault of Unlocked 6-Flower Formulas &amp; Dossiers</span>
+          <span class="nav-dropdown-title"><span><span id="txtNavVault">My Flower Remedies</span> (<span id="vaultCount">0</span>)</span></span>
+          <span class="nav-dropdown-desc" id="navTxtVaultDesc">Permanent Vault of Unlocked 6-Flower Formulas &amp; Dossiers</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuRemedies')?.hidePopover?.(); showHistoryView()">
         <span class="nav-dropdown-icon">📖</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">Consultation History</span>
-          <span class="nav-dropdown-desc">Chronological Archive of Past Readings &amp; Mirror Letters</span>
+          <span class="nav-dropdown-title" id="navTxtHistoryTitle">Consultation History</span>
+          <span class="nav-dropdown-desc" id="navTxtHistoryDesc">Chronological Archive of Past Readings &amp; Mirror Letters</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuRemedies')?.hidePopover?.(); openCompoundingGuideModal()">
         <span class="nav-dropdown-icon">💧</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">30ml Mixing &amp; Dosage Guide</span>
-          <span class="nav-dropdown-desc">How to Prepare &amp; Order via Tata 1mg or Homeomart India</span>
+          <span class="nav-dropdown-title" id="navTxtDosageTitle">30ml Mixing &amp; Dosage Guide</span>
+          <span class="nav-dropdown-desc" id="navTxtDosageDesc">How to Prepare &amp; Order via Tata 1mg or Homeomart India</span>
         </span>
       </button>
     </div>
 
-    <!-- Pillar 4: Wisdom Library & Protocols (Popover Button Group) -->
+    <!-- Pillar 4: Wisdom Library & Protocols -->
     <button type="button" class="nav-trigger-btn" id="triggerNavLibrary" popovertarget="navMenuLibrary">
-      <span>📚 Wisdom Library</span>
+      <span id="navTxtPillarLibrary">📚 Wisdom Library</span>
       <span class="nav-caret" aria-hidden="true">▾</span>
     </button>
     <div id="navMenuLibrary" popover="auto" class="nav-popover-panel">
-      <div class="nav-popover-header">Indian Wellness &amp; Jyotish Archive</div>
+      <div class="nav-popover-header" id="navHdrLibrary">Indian Wellness &amp; Jyotish Archive</div>
       <a href="/blog" class="nav-dropdown-item">
         <span class="nav-dropdown-icon">📚</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">100 Indian Life Guides <span>↗</span></span>
-          <span class="nav-dropdown-desc">Sade Sati, Parivar Boundaries, 3 AM Overthinking &amp; Rishta</span>
+          <span class="nav-dropdown-title" id="navTxtGuidesTitle">100 Indian Life Guides ↗</span>
+          <span class="nav-dropdown-desc" id="navTxtGuidesDesc">Sade Sati, Parivar Boundaries, 3 AM Overthinking &amp; Rishta</span>
         </span>
       </a>
       <a href="/protocols" class="nav-dropdown-item">
         <span class="nav-dropdown-icon">📜</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">Deep Somatic Protocols <span>↗</span></span>
-          <span class="nav-dropdown-desc">5 Clinical-Grade Karmic, Gestalt &amp; Boundary Frameworks</span>
+          <span class="nav-dropdown-title" id="navTxtProtocolsTitle">Deep Somatic Protocols ↗</span>
+          <span class="nav-dropdown-desc" id="navTxtProtocolsDesc">Clinical-Grade Karmic, Gestalt &amp; Boundary Frameworks</span>
         </span>
       </a>
       <button type="button" class="nav-dropdown-item" id="btnNavFaq" onclick="document.getElementById('navMenuLibrary')?.hidePopover?.(); showFaqView()">
         <span class="nav-dropdown-icon">❓</span>
         <span class="nav-dropdown-text">
           <span class="nav-dropdown-title" id="txtNavFaq">FAQ &amp; About SOMA·38</span>
-          <span class="nav-dropdown-desc">Scientific Basis, Safety, Alcohol-Free Options &amp; Sourcing</span>
+          <span class="nav-dropdown-desc" id="navTxtFaqDesc">Scientific Basis, Safety, Alcohol-Free Options &amp; Sourcing</span>
         </span>
       </button>
     </div>
   </div>
 
-  <!-- RIGHT: COMPACT CONTROLS, ACCOUNT PORTAL & MOBILE MENU -->
+  <!-- RIGHT: INDIAN LANGUAGES, THEME, ACCOUNT PORTAL & MOBILE MENU -->
   <div class="nav-actions">
     <div class="controls-group">
       <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)" title="Language">
-        <option value="en">🇮🇳 EN</option>
-        <option value="pt">🇵🇹 PT</option>
-        <option value="es">🇪🇸 ES</option>
-        <option value="de">🇩🇪 DE</option>
-        <option value="it">🇮🇹 IT</option>
+        <option value="en">🇮🇳 English</option>
+        <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+        <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+        <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+        <option value="mr">🇮🇳 मराठी (Marathi)</option>
+        <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+        <option value="gu">🇮🇳 ગુજરાતી (Gujarati)</option>
+        <option value="kn">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+        <option value="ml">🇮🇳 മലയാളം (Malayalam)</option>
+        <option value="pa">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
       </select>
 
       <button class="btn-theme-toggle" id="themeToggle" onclick="toggleDarkMode()" title="Switch Light (Chandan) / Dark (Ratri Neelam) Theme">
@@ -3537,7 +3542,7 @@
       </button>
     </div>
 
-    <!-- Guest State (Before Login) -->
+    <!-- Guest State -->
     <div id="navGuest" style="display: flex; align-items: center; gap: 6px;">
       <button class="btn-nav btn-nav-primary" id="btnNavAuth" onclick="openAuthModal()">Log In / Sign Up</button>
     </div>
@@ -3545,7 +3550,7 @@
     <!-- Authenticated User Controls -->
     <div id="navUser" style="display: none; align-items: center; gap: 6px;">
       <span id="navUnlocksBadge" class="badge-status badge-present" style="display: none; padding: 4px 10px; font-size: 0.76rem; cursor: pointer;" onclick="showProfileHubView()"><span id="navUnlocksCount">0</span> <span id="txtNavUnlocks">Unlocks</span></span>
-      <button class="btn-nav" id="btnNavNew" onclick="showNewConsultationView()">+ New</button>
+      <button class="btn-nav" id="btnNavNew" onclick="showNewConsultationView()">+ New Reading</button>
       <button class="btn-nav btn-nav-logout" id="btnNavLogout" onclick="logoutUser()" title="Log Out">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -3558,64 +3563,56 @@
     <!-- Mobile Nestled Menu Button (<=960px) -->
     <button type="button" class="btn-mobile-menu" id="triggerNavMobile" popovertarget="navMenuMobile">
       <span>☰</span>
-      <span>Menu</span>
+      <span id="navTxtMobileMenu">Menu</span>
     </button>
     <div id="navMenuMobile" popover="auto" class="nav-popover-panel">
-      <div class="nav-popover-header">SOMA·38 Navigation</div>
+      <div class="nav-popover-header">SOMA·38</div>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuMobile')?.hidePopover?.(); showNewConsultationView()">
         <span class="nav-dropdown-icon">✨</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">Free Kundli &amp; Mind Reading</span>
-          <span class="nav-dropdown-desc">Start your 60-second consultation</span>
+          <span class="nav-dropdown-title" id="mobTxtFreeTitle">Free Kundli &amp; Mind Reading</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuMobile')?.hidePopover?.(); showChartSection()">
         <span class="nav-dropdown-icon">🪐</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">My Janma Kundli Wheel</span>
-          <span class="nav-dropdown-desc">Sidereal Rashi, Nakshatra &amp; Transits</span>
+          <span class="nav-dropdown-title" id="mobTxtChartTitle">My Janma Kundli Wheel</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuMobile')?.hidePopover?.(); showSynastryView()">
         <span class="nav-dropdown-icon">💍</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">Kundli Match (Synastry)</span>
-          <span class="nav-dropdown-desc">Relationship &amp; Rishta Compatibility</span>
+          <span class="nav-dropdown-title" id="mobTxtSynastryTitle">Kundli Match (Synastry)</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuMobile')?.hidePopover?.(); showVaultView()">
         <span class="nav-dropdown-icon">🌸</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">My Remedies Vault</span>
-          <span class="nav-dropdown-desc">Unlocked 6-Flower Pushpa Upaya</span>
+          <span class="nav-dropdown-title" id="mobTxtVaultTitle">My Remedies Vault</span>
         </span>
       </button>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuMobile')?.hidePopover?.(); showProfileHubView()">
         <span class="nav-dropdown-icon">👥</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">My Profile &amp; Saved Charts</span>
-          <span class="nav-dropdown-desc">Manage family &amp; partner birth charts</span>
+          <span class="nav-dropdown-title" id="mobTxtProfileTitle">My Profile &amp; Saved Charts</span>
         </span>
       </button>
       <a href="/blog" class="nav-dropdown-item">
         <span class="nav-dropdown-icon">📚</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">100 Indian Life Guides ↗</span>
-          <span class="nav-dropdown-desc">Sade Sati, Parivar, Burnout &amp; Rishta</span>
+          <span class="nav-dropdown-title" id="mobTxtGuidesTitle">100 Indian Life Guides ↗</span>
         </span>
       </a>
       <a href="/protocols" class="nav-dropdown-item">
         <span class="nav-dropdown-icon">📜</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">Deep Somatic Protocols ↗</span>
-          <span class="nav-dropdown-desc">5 Clinical Karmic &amp; Gestalt Guides</span>
+          <span class="nav-dropdown-title" id="mobTxtProtocolsTitle">Deep Somatic Protocols ↗</span>
         </span>
       </a>
       <button type="button" class="nav-dropdown-item" onclick="document.getElementById('navMenuMobile')?.hidePopover?.(); showFaqView()">
         <span class="nav-dropdown-icon">❓</span>
         <span class="nav-dropdown-text">
-          <span class="nav-dropdown-title">FAQ &amp; About SOMA·38</span>
-          <span class="nav-dropdown-desc">How Bach Remedies &amp; Kundli work</span>
+          <span class="nav-dropdown-title" id="mobTxtFaqTitle">FAQ &amp; About SOMA·38</span>
         </span>
       </button>
     </div>
@@ -3690,19 +3687,19 @@
   <div class="workspace-mode-bar" role="navigation" aria-label="Active Workspace Mode">
     <button type="button" class="workspace-tab-btn active" id="wsTabConsult" onclick="showNewConsultationView()">
       <span>🙏</span>
-      <span>1. Mind &amp; Kundli Reading</span>
+      <span id="txtWsConsult">1. Mind &amp; Kundli Reading</span>
     </button>
     <button type="button" class="workspace-tab-btn" id="wsTabChart" onclick="showChartSection()">
       <span>🪐</span>
-      <span>2. My Janma Kundli Wheel</span>
+      <span id="txtWsChart">2. My Janma Kundli Wheel</span>
     </button>
     <button type="button" class="workspace-tab-btn" id="wsTabSynastry" onclick="showSynastryView()">
       <span>💍</span>
-      <span>3. Kundli Match (Synastry)</span>
+      <span id="txtWsSynastry">3. Kundli Match (Synastry)</span>
     </button>
     <button type="button" class="workspace-tab-btn" id="wsTabVault" onclick="showVaultView()">
       <span>🌸</span>
-      <span>4. My Remedies Vault</span>
+      <span id="txtWsVault">4. My Remedies Vault</span>
     </button>
   </div>
 
@@ -3714,7 +3711,7 @@
         <p id="txtProfileHeroSub">Gestão dos seus métodos de acesso, carta natal e histórico de consultas.</p>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <button class="btn-nav" onclick="showNewConsultationView()">+ Novo Chat</button>
+        <button class="btn-nav" onclick="showNewConsultationView()">+ New Reading</button>
       </div>
     </div>
 
@@ -3865,7 +3862,7 @@
         </div>
         <div class="modal-alert-error" id="profAddAlert" style="display: none; margin-bottom: 12px;"></div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn-nav" onclick="toggleProfileInlineAddPerson()">Cancelar</button>
+          <button type="button" class="btn-nav" onclick="toggleProfileInlineAddPerson()">Cancel</button>
           <button type="button" class="btn-primary" id="btnProfSavePerson" style="width: auto; padding: 8px 20px;" onclick="submitSaveProfileNewPerson()">
             Guardar Mapa
           </button>
@@ -3995,8 +3992,8 @@
         </p>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <button class="btn-nav" id="btnEditChartData" style="display: none;" onclick="toggleChartEditor()">✏️ Alterar Dados</button>
-        <button class="btn-nav" id="btnChartNewChat" onclick="showNewConsultationView()">+ Novo Chat</button>
+        <button class="btn-nav" id="btnEditChartData" style="display: none;" onclick="toggleChartEditor()">✏️ Edit Birth Data</button>
+        <button class="btn-nav" id="btnChartNewChat" onclick="showNewConsultationView()">+ New Reading</button>
       </div>
     </div>
 
@@ -4045,7 +4042,7 @@
           </button>
         </div>
         <div style="display: flex; gap: 10px; align-items: center;">
-          <button class="btn-nav" id="btnCancelChartEdit" style="display: none;" onclick="toggleChartEditor(false)">Cancelar</button>
+          <button class="btn-nav" id="btnCancelChartEdit" style="display: none;" onclick="toggleChartEditor(false)">Cancel</button>
           <button class="btn-primary" id="btnSaveChartProfile" style="width: auto; padding: 12px 24px;" onclick="submitSaveChartFromProfile()">
             Guardar & Calcular Mapa Astral
           </button>
@@ -4159,20 +4156,20 @@
 
         <!-- Prompt Pills -->
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;" id="chartPromptPills">
-          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('Qual é o meu maior ponto cego cármico neste mapa?')">🔍 Ponto Cego Cármico</button>
-          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('Onde é que tendo a anular os meus limites emocionais e sacrificar a minha verdade?')">⚔️ Limites &amp; Marte/Saturno</button>
-          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('Quais os Florais de Bach (Pushpa Upaya) recomendados para harmonizar a minha Lua natal?')">🌸 Florais para a Lua Natal</button>
-          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('Como navegar a tensão dos meus trânsitos ativos em tempo real?')">🪐 Tensão dos Trânsitos Atuais</button>
+          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('What is my biggest karmic blind spot in this Janma Kundli?')">🔍 Karmic Blind Spot</button>
+          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('Where do I lose emotional boundaries or over-carry family duty?')">🌿 Emotional Boundaries</button>
+          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('Which Bach Flower Remedies (Pushpa Upaya) harmonize my Chandra Rashi and Nakshatra?')">🌸 Pushpa Upaya for My Chandra</button>
+          <button class="btn-nav" style="font-size: 0.78rem; padding: 6px 12px;" onclick="sendChartPrompt('How do I navigate my active Shani and Rahu–Ketu transits right now?')">🪐 Active Shani &amp; Rahu Transits</button>
         </div>
 
         <!-- Chat Stream -->
         <div id="chartChatStream" style="max-height: 420px; overflow-y: auto; padding: 14px; background: rgba(0,0,0,0.18); border-radius: 6px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--border-subtle);"></div>
-        <div id="chartChatLoading" style="display: none; padding: 10px; font-size: 0.85rem; color: var(--gold-dark); text-align: center;">A calcular síntese astrológica e ressonância psicossomática...</div>
+        <div id="chartChatLoading" style="display: none; padding: 10px; font-size: 0.85rem; color: var(--gold-dark); text-align: center;">Calculating Janma Kundli synthesis & Pushpa Upaya resonance...</div>
 
         <!-- Input Row -->
         <div style="display: flex; gap: 10px; align-items: flex-end;">
           <textarea id="chartChatInput" placeholder="Coloque uma questão sobre o seu mapa astral, trânsitos ou bloqueios emocionais..." style="flex: 1; min-height: 56px; max-height: 140px; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-family: inherit; font-size: 0.88rem; resize: vertical;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChartChatMessage();}"></textarea>
-          <button class="btn-primary" id="btnChartChatSend" style="width: auto; padding: 12px 20px; height: 56px;" onclick="sendChartChatMessage()">Enviar</button>
+          <button class="btn-primary" id="btnChartChatSend" style="width: auto; padding: 12px 20px; height: 56px;" onclick="sendChartChatMessage()">Send</button>
         </div>
 
         <!-- Unlocked Dossier Container -->
@@ -4200,9 +4197,9 @@
           </div>
         </div>
         <button type="button" class="btn-nav" id="btnOpenVaultBuyModal" style="background: rgba(212, 175, 55, 0.15); border-color: var(--gold-dark); color: var(--gold-dark); font-weight: 700;" onclick="openVaultBuyUnlocksModal()">
-          + Adquirir Unlocks
+          + Purchase Unlocks
         </button>
-        <button class="btn-nav btn-nav-primary" id="btnVaultNew" onclick="showNewConsultationView()">+ Novo Chat</button>
+        <button class="btn-nav btn-nav-primary" id="btnVaultNew" onclick="showNewConsultationView()">+ New Reading</button>
       </div>
     </div>
     <div id="vaultList">
@@ -4221,7 +4218,7 @@
         </p>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <button class="btn-nav" id="btnSynastryNewChat" onclick="showNewConsultationView()">+ Novo Chat</button>
+        <button class="btn-nav" id="btnSynastryNewChat" onclick="showNewConsultationView()">+ New Reading</button>
       </div>
     </div>
 
@@ -4351,7 +4348,7 @@
       <div class="modal-alert-error" id="synAddAlert" style="display: none; margin-bottom: 12px;"></div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
-        <button type="button" class="btn-nav" onclick="toggleAddPersonForm()" id="btnCancelAddPerson">Cancelar</button>
+        <button type="button" class="btn-nav" onclick="toggleAddPersonForm()" id="btnCancelAddPerson">Cancel</button>
         <button type="button" class="btn-primary" id="btnSavePersonChart" style="width: auto; padding: 10px 24px;" onclick="submitSaveNewPersonChart()">
           Calcular & Guardar Mapa
         </button>
@@ -4876,7 +4873,7 @@
         <!-- Input Row -->
         <div style="display: flex; gap: 10px; align-items: flex-end;">
           <textarea id="synastryChatInput" placeholder="Coloque uma questão sobre a relação, comunicação ou bloqueios entre ambos..." style="flex: 1; min-height: 56px; max-height: 140px; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-family: inherit; font-size: 0.88rem; resize: vertical;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendSynastryChatMessage();}"></textarea>
-          <button class="btn-primary" id="btnSynastryChatSend" style="width: auto; padding: 12px 20px; height: 56px;" onclick="sendSynastryChatMessage()">Enviar</button>
+          <button class="btn-primary" id="btnSynastryChatSend" style="width: auto; padding: 12px 20px; height: 56px;" onclick="sendSynastryChatMessage()">Send</button>
         </div>
 
         <!-- Unlocked Synastry Dossier Container -->
@@ -4894,7 +4891,7 @@
           Registo cronológico das suas últimas 30 consultas e diagnósticos.
         </p>
       </div>
-      <button class="btn-nav" id="btnHistoryNew" onclick="showNewConsultationView()">+ Novo Chat</button>
+      <button class="btn-nav" id="btnHistoryNew" onclick="showNewConsultationView()">+ New Reading</button>
     </div>
     <div id="historyList">
       <p style="color: var(--text-muted); font-style: italic;" id="txtHistoryEmpty">Nenhuma conversa anterior registada até ao momento.</p>
@@ -5556,7 +5553,7 @@
 <div class="modal-overlay" id="authModal">
   <div class="modal-card">
     <button class="modal-close" onclick="closeAuthModal()">✕</button>
-    <h3 class="modal-title" id="authTitle">Portal RESET</h3>
+    <h3 class="modal-title" id="authTitle">SOMA·38 Account Portal</h3>
 
     <!-- 2 PRIMARY TABS (LOGIN & SIGN UP) -->
     <div class="modal-tabs">
@@ -5600,7 +5597,7 @@
 
       <div class="form-group">
         <label for="loginIdentifier" id="lblLoginIdentifier">Email ou Telemóvel</label>
-        <input type="text" id="loginIdentifier" placeholder="nome@email.com" onkeydown="if(event.key==='Enter') submitPortalLogin()">
+        <input type="text" id="loginIdentifier" placeholder="name@gmail.com" onkeydown="if(event.key==='Enter') submitPortalLogin()">
       </div>
 
       <div class="form-group">
@@ -5611,7 +5608,7 @@
       <button class="btn-primary" id="btnSubmitLogin" onclick="submitPortalLogin()">Entrar no Portal</button>
 
       <div style="text-align: center; margin-top: 10px; font-size: 0.76rem; color: var(--text-muted);">
-        Ao continuar, concorda com a nossa <a href="/privacy" target="_blank" style="color: var(--gold-dark); text-decoration: underline;">Política de Privacidade</a>.
+        By continuing, you agree to our <a href="/privacy" target="_blank" style="color: var(--gold-dark); text-decoration: underline;">Privacy Policy</a>.
       </div>
 
       <div style="text-align: center; margin-top: 14px; font-size: 0.88rem; color: var(--text-muted);">
@@ -5648,12 +5645,12 @@
 
       <div class="form-group">
         <label for="regName" id="lblRegName">O Seu Nome</label>
-        <input type="text" id="regName" placeholder="ex: Bernardo" onkeydown="if(event.key==='Enter') submitPortalRegister()">
+        <input type="text" id="regName" placeholder="e.g., Aarav Sharma" onkeydown="if(event.key==='Enter') submitPortalRegister()">
       </div>
 
       <div class="form-group">
         <label for="regIdentifier" id="lblRegIdentifier">Email ou Telemóvel</label>
-        <input type="text" id="regIdentifier" placeholder="nome@email.com" onkeydown="if(event.key==='Enter') submitPortalRegister()">
+        <input type="text" id="regIdentifier" placeholder="name@gmail.com" onkeydown="if(event.key==='Enter') submitPortalRegister()">
       </div>
 
       <div class="form-group">
@@ -5664,7 +5661,7 @@
       <button class="btn-primary" id="btnSubmitReg" onclick="submitPortalRegister()">Criar Conta & Entrar</button>
 
       <div style="text-align: center; margin-top: 10px; font-size: 0.76rem; color: var(--text-muted);">
-        Ao registar-se, concorda com a nossa <a href="/privacy" target="_blank" style="color: var(--gold-dark); text-decoration: underline;">Política de Privacidade</a>.
+        By creating an account, you agree to our <a href="/privacy" target="_blank" style="color: var(--gold-dark); text-decoration: underline;">Privacy Policy</a>.
       </div>
 
       <div style="text-align: center; margin-top: 14px; font-size: 0.88rem; color: var(--text-muted);">
@@ -5826,7 +5823,7 @@
       Tem a certeza que deseja apagar o seu Mapa Astral guardado? O sistema deixará de o associar automaticamente às suas consultas futuras. Poderá sempre criar ou alterar o seu mapa a qualquer momento.
     </p>
     <div style="display: flex; gap: 10px; justify-content: center;">
-      <button class="btn-nav" id="btnCancelEraseModal" style="padding: 10px 22px;" onclick="closeEraseChartModal()">Cancelar</button>
+      <button class="btn-nav" id="btnCancelEraseModal" style="padding: 10px 22px;" onclick="closeEraseChartModal()">Cancel</button>
       <button class="btn-primary" id="btnConfirmEraseChart" style="padding: 10px 22px; background: #dc2626; border-color: #dc2626; color: #fff;" onclick="executeEraseNatalChart()">
         Sim, Apagar
       </button>
@@ -6008,7 +6005,7 @@
     "navChart": "O Meu Mapa Astral",
     "navVault": "Fórmulas Adquiridas",
     "navHistory": "📖 Histórico",
-    "navNew": "+ Novo Chat",
+    "navNew": "+ New Reading",
     "navFaq": "FAQ",
     "logoutTooltip": "Terminar Sessão",
     "profileHeroTitle": "Olá, {0}",
@@ -6125,7 +6122,7 @@
     "legendEarth": "Terra",
     "legendAir": "Ar",
     "legendWater": "Água",
-    "btnEditChart": "✏️ Alterar Dados",
+    "btnEditChart": "✏️ Edit Birth Data",
     "btnEraseChart": "Apagar Mapa",
     "btnCancel": "Cancelar",
     "btnSaveChart": "Guardar & Calcular Mapa Astral",
@@ -6187,7 +6184,7 @@
     "subBuy3Unlocks": "+3 Desbloqueios na sua conta (Poupe ~24%)",
     "btnTopUpMoreUnlocks": "+ Adquirir Mais Unlocks",
     "badgeZeroUnlocks": "0 Unlocks",
-    "authTitle": "Portal RESET",
+    "authTitle": "SOMA·38 Account Portal",
     "tabLogin": "Iniciar Sessão",
     "tabRegister": "Criar Conta",
     "authLoginSub": "Aceda à sua área protegida, mapa astral e histórico.",
@@ -6906,7 +6903,7 @@
     "txtNavUnlocks": "Desbloqueos",
     "profileUnlocksCardTitle": "Saldo de Desbloqueos",
     "profileUnlocksSummary": "Cada desbloqueo permite realizar una nueva consulta completa y revelar su fórmula personalizada con archivo permanente.",
-    "authTitle": "Portal RESET",
+    "authTitle": "SOMA·38 Account Portal",
     "tabLogin": "Iniciar Sesión",
     "tabRegister": "Crear Cuenta",
     "authLoginSub": "Acceda a su área protegida, carta natal e historial.",
@@ -7774,7 +7771,9 @@
   }
 };
 
-  let currentLang = localStorage.getItem("soma_lang") || "en";
+  const SOMA_VALID_LANGS = ["en", "hi", "bn", "te", "mr", "ta", "gu", "kn", "ml", "pa"];
+  let rawStoredLang = localStorage.getItem("soma_lang") || "en";
+  let currentLang = SOMA_VALID_LANGS.includes(rawStoredLang) ? rawStoredLang : "en";
   let currentUser = null;
   let authToken = localStorage.getItem("reset_auth_token") || null;
   let currentTheme = localStorage.getItem("soma_in_theme") || 'light';
@@ -7796,6 +7795,7 @@
   };
 
   // --- LANGUAGE SWITCHER ---
+  window.I18N = I18N;
   function changeLanguage(lang) {
     if (!I18N[lang]) return;
     currentLang = lang;
@@ -7822,8 +7822,9 @@
     if (el && placeholder !== undefined) el.placeholder = placeholder;
   }
 
+  window.changeLanguage = changeLanguage;
   function applyLanguageUI() {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     
     // Header & Brand
     if (t.tagline) document.title = t.tagline;
@@ -8106,6 +8107,7 @@
     }
   }
 
+  window.applyLanguageUI = applyLanguageUI;
   // --- DARK MODE TOGGLE ---
   function applyTheme(theme) {
     currentTheme = theme;
@@ -8266,7 +8268,7 @@
   }
 
   async function loadSynastryData() {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const nameAEl = document.getElementById("synPersonAName");
     const detailsAEl = document.getElementById("synPersonADetails");
     const statusAEl = document.getElementById("synPersonAStatus");
@@ -8362,7 +8364,7 @@
     const gridEl = document.getElementById("synastryRosterCardsGrid");
     const selectEl = document.getElementById("synRosterQuickSelect");
     const countBadge = document.getElementById("synRosterCountBadge");
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     const allCharts = list || [];
     const totalCount = allCharts.length;
@@ -8545,7 +8547,7 @@
   }
 
   async function deleteSavedPersonChart(chartId) {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const confirmMsg = t.btnDeletePersonChartConfirm || "Tem a certeza que deseja apagar este mapa guardado?";
     if (!confirm(confirmMsg)) return;
 
@@ -8774,7 +8776,7 @@
   function renderSynastryBiWheel(chartA, chartB, aspects, nameA, nameB) {
     const svg = document.getElementById("synBiWheelSvg");
     if (!svg || !chartA?.planets || !chartB?.planets) return;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     const cx = 300, cy = 300;
     const rOuter = 285;
@@ -9039,7 +9041,7 @@
 
   function renderSynastryMoonConnection(moonConn) {
     if (!moonConn) return;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     const nameA = document.getElementById("valMoonNameA");
     const nameB = document.getElementById("valMoonNameB");
@@ -9153,7 +9155,7 @@
   }
 
   function renderSynastryQuickPreview(chartA, traitsA, nameA, chartB, traitsB, nameB) {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const nameAEl = document.getElementById("valSynQuickNameA");
     const badgesAEl = document.getElementById("valSynQuickBadgesA");
     const metaAEl = document.getElementById("valSynQuickMetaA");
@@ -9198,7 +9200,7 @@
 
   function renderPersonAIndividualChart(chartA, traitsA, nameA, birthDataA) {
     if (!chartA) return;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const traits = traitsA || (chartA ? {
       dominantElement: chartA.dominantElement || "Earth",
       synthesisParagraph: "Análise psicológica individual calculada com alta precisão astronómica e astrológica.",
@@ -9245,7 +9247,7 @@
 
   function renderPersonBIndividualChart(personB, chartBParam, traitsBParam) {
     if (!personB && !chartBParam) return;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const chart = chartBParam || personB?.chartData;
     const traits = traitsBParam || personB?.coreTraits || (chart ? {
       dominantElement: chart.dominantElement || "Fire",
@@ -9297,7 +9299,7 @@
   }
 
   function renderDualNatalComparison(chartA, traitsA, nameA, chartB, traitsB, nameB) {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const tagA = document.getElementById("valDualTagA");
     const tagB = document.getElementById("valDualTagB");
     const valNameA = document.getElementById("valDualNameA");
@@ -9404,7 +9406,7 @@
     data.nameB = nameB;
     activeSynastryData = data;
 
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const alchemy = data.alchemy || {};
     const report = data.report || {};
     const aspects = data.aspects || [];
@@ -10088,7 +10090,8 @@
 
     // Auto-Restore Active Session if Returning within 30 min (or with active chat)
     const savedActiveSession = localStorage.getItem("reset_active_session");
-    if (savedActiveSession && !oauthToken) {
+    const hasExplicitRoute = Boolean(params.get("view") || params.get("auth") || window.location.hash);
+    if (savedActiveSession && !oauthToken && !hasExplicitRoute) {
       try {
         const parsed = JSON.parse(savedActiveSession);
         const ageMs = Date.now() - (parsed.timestamp || 0);
@@ -10130,7 +10133,7 @@
   // ==========================================
 
   function updateHistoryCounters() {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     let historyList = [];
     try {
       const local = JSON.parse(localStorage.getItem("reset_permanent_chat_history") || "[]");
@@ -10153,7 +10156,7 @@
   }
 
   function updateSavedChartsCounters() {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const savedChartsList = getSavedPeopleCharts();
     const synCount = savedChartsList.length;
 
@@ -10177,7 +10180,7 @@
   }
 
   function updateBirthChartProfileStatus() {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const bChart = document.getElementById("profileChartBadge");
     const txtChart = document.getElementById("txtProfileChartSummary");
     
@@ -10488,7 +10491,7 @@
     }
 
     if (!currentUser) return;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     // Hero title
     const heroName = document.getElementById("txtProfileHeroName");
@@ -10880,27 +10883,22 @@
   let pendingSectionAfterAuth = null;
 
   async function showChartSection() {
-    if (!currentUser && !authToken) {
-      pendingSectionAfterAuth = "chart";
-      openAuthModal();
-      return;
-    }
     hideAllSections();
     displaySection(document.getElementById("chartSection"));
     saveActiveSessionSnapshot("chart");
+    if (typeof setupChartCityAutocomplete === "function") {
+      try { setupChartCityAutocomplete(); } catch (e) {}
+    }
     await loadBirthChartProfile();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function showVaultView() {
-    if (!currentUser && !authToken) {
-      pendingSectionAfterAuth = "vault";
-      openAuthModal();
-      return;
-    }
     hideAllSections();
     displaySection(document.getElementById("vaultSection"));
     saveActiveSessionSnapshot("vault");
     await loadVault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function showHistoryView() {
@@ -10923,7 +10921,7 @@
       const pillEl = document.getElementById("navVaultPillBadge");
       if (pillEl) pillEl.innerText = count;
       const txtVault = document.getElementById("txtNavVault");
-      const t = I18N[currentLang] || I18N.pt;
+      const t = I18N[currentLang] || I18N.en;
       if (txtVault && t.navVault) txtVault.innerText = t.navVault;
     } catch (e) {
       console.error("Vault count error:", e);
@@ -10941,7 +10939,7 @@
     const modal = document.getElementById("compoundingGuideModal");
     const formulaSpan = document.getElementById("valCompActiveFormulaEssences");
     if (formulaSpan) {
-      formulaSpan.innerText = formulaList && formulaList.trim() ? formulaList : "Essências personalizadas prescritas na sua consulta";
+      formulaSpan.innerText = formulaList && formulaList.trim() ? formulaList : "Personalized Pushpa Upaya essences prescribed in your consultation";
     }
     if (modal) modal.style.display = "flex";
   }
@@ -10952,7 +10950,7 @@
   }
 
   function copyFormulaCompoundingRecipe(formulaList = "") {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const formulaText = formulaList && formulaList.trim() ? formulaList : (activeModalFormulaList || "Essências Florais Personalizadas RESET");
     
     const recipeText = `RECEITA MAGISTRAL DE FLORAIS DE BACH (FRASCO DE 30ML)
@@ -12305,14 +12303,7 @@ Your deep relationship analysis and joint Pushpa Upaya Bach Flower protocol are 
 
   // --- RIGHT TO BE FORGOTTEN / PERMANENT DATA ERASURE ---
   async function confirmEraseChatHistory() {
-    const isPt = currentLang === "pt";
-    const msg = isPt
-      ? "⚠️ Tem a certeza de que deseja apagar permanentemente todo o seu histórico de conversas, diagnósticos anteriores e registos de memória da IA?
-
-Esta ação é irreversível (em total conformidade com o Artigo 17.º do RGPD)."
-      : "⚠️ Are you sure you want to permanently erase all your chat history, past diagnostic records, and AI consultation memory?
-
-This action cannot be undone (in full compliance with GDPR Article 17).";
+    const msg = "⚠️ Are you sure you want to permanently erase all your chat history, past diagnostic records, and AI consultation memory?\n\nThis action cannot be undone.";
 
     if (!confirm(msg)) return;
 
@@ -12429,7 +12420,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
 
   function updateUnlocksBadge() {
     const balance = (currentUser && typeof currentUser.unlocks_balance === "number") ? currentUser.unlocks_balance : 0;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     const navBadge = document.getElementById("navUnlocksBadge");
     const navCount = document.getElementById("navUnlocksCount");
@@ -12467,7 +12458,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   }
 
   function renderLetter(letterText, isPaid) {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const contentEl = document.getElementById("letterContent");
     if (contentEl) {
       contentEl.innerHTML = formatDossierHtml(letterText);
@@ -12581,37 +12572,56 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
       : (typeof resolveCityData === "function" ? resolveCityData(birthCity) : { label: "New Delhi, India", latitude: 28.6139, longitude: 77.2090 });
 
     try {
-      btn.innerText = "A calcular Mapa Astral...";
+      btn.innerText = "Calculating Janma Kundli...";
       btn.disabled = true;
 
-      const res = await fetch("/api/user/birth-chart", {
+      const endpoint = authToken ? "/api/user/birth-chart" : "/api/person-chart/calculate";
+      const reqHeaders = { "Content-Type": "application/json" };
+      if (authToken) reqHeaders["Authorization"] = `Bearer ${authToken}`;
+
+      const res = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${authToken}`
-        },
+        headers: reqHeaders,
         body: JSON.stringify({
+          name: currentUser?.name || "My Janma Kundli",
           birthDate,
           birthTime,
           birthCity,
-          latitude: resolved ? resolved.latitude : null,
-          longitude: resolved ? resolved.longitude : null
+          latitude: resolved ? resolved.latitude : 28.6139,
+          longitude: resolved ? resolved.longitude : 77.2090
         })
       });
 
       const data = await res.json();
-      btn.innerText = "Guardar & Calcular Mapa Astral";
+      btn.innerText = (I18N[currentLang]?.btnSaveChart) || "Calculate & Save Janma Kundli";
       btn.disabled = false;
 
       if (!res.ok) {
         if (alertEl) {
-          alertEl.innerText = data.error || "Erro ao calcular mapa astral.";
+          alertEl.innerText = data.error || "Could not calculate Janma Kundli.";
           alertEl.style.display = "block";
         }
         return;
       }
 
-      if (currentUser) {
+      if (!authToken && data.personChart) {
+        const guestChartBundle = {
+          hasChart: true,
+          natalChart: data.personChart.chartData,
+          coreTraits: data.personChart.coreTraits,
+          liveTransits: [],
+          birthData: {
+            birthDate,
+            birthTime,
+            birthCity,
+            latitude: data.personChart.latitude,
+            longitude: data.personChart.longitude
+          }
+        };
+        try { localStorage.setItem("reset_natal_chart", JSON.stringify(guestChartBundle)); } catch (e) {}
+      }
+
+      if (currentUser && data.profile) {
         currentUser.profile = data.profile;
       }
 
@@ -12634,12 +12644,12 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
       document.getElementById("birthDate").value = birthDate;
       document.getElementById("birthTime").value = birthTime;
       document.getElementById("birthCity").value = birthCity;
-      selectedCityData = selectedChartCityData || { label: birthCity, latitude: data.profile.latitude, longitude: data.profile.longitude };
+      selectedCityData = selectedChartCityData || { label: birthCity, latitude: data.profile?.latitude || data.personChart?.latitude || (resolved ? resolved.latitude : 28.6139), longitude: data.profile?.longitude || data.personChart?.longitude || (resolved ? resolved.longitude : 77.2090) };
 
       document.getElementById("chartSetupForm").style.display = "none";
       await loadBirthChartProfile();
     } catch (e) {
-      btn.innerText = "Guardar & Calcular Mapa Astral";
+      btn.innerText = (I18N[currentLang]?.btnSaveChart) || "Calculate & Save Janma Kundli";
       btn.disabled = false;
       if (alertEl) {
         alertEl.innerText = e.message || "Erro de ligação.";
@@ -12649,21 +12659,40 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   }
 
   async function loadBirthChartProfile() {
-    if (!authToken) return;
     const loadingEl = document.getElementById("chartLoadingState");
     const contentEl = document.getElementById("chartContent");
     const formEl = document.getElementById("chartSetupForm");
     const editBtn = document.getElementById("btnEditChartData");
     const eraseBtn = document.getElementById("btnEraseChartData");
 
-    loadingEl.style.display = "block";
+    if (!authToken) {
+      if (loadingEl) loadingEl.style.display = "none";
+      let cachedGuest = null;
+      try {
+        const raw = localStorage.getItem("reset_natal_chart");
+        if (raw) cachedGuest = JSON.parse(raw);
+      } catch (e) {}
+      if (!cachedGuest || !cachedGuest.natalChart) {
+        if (formEl) formEl.style.display = "block";
+        if (contentEl) contentEl.style.display = "none";
+        if (editBtn) editBtn.style.display = "none";
+        if (eraseBtn) eraseBtn.style.display = "none";
+        return;
+      }
+      var guestDataOverride = cachedGuest;
+    } else {
+      if (loadingEl) loadingEl.style.display = "block";
+    }
 
     try {
-      const res = await fetch("/api/user/birth-chart", {
-        headers: { "Authorization": `Bearer ${authToken}` }
-      });
-      const data = await res.json();
-      loadingEl.style.display = "none";
+      let data = guestDataOverride || null;
+      if (!data) {
+        const res = await fetch("/api/user/birth-chart", {
+          headers: { "Authorization": `Bearer ${authToken}` }
+        });
+        data = await res.json();
+        if (loadingEl) loadingEl.style.display = "none";
+      }
 
       if (!data.hasChart && !data.natalChart) {
         // Double-Buffered Self-Healing: Check if cached in localStorage
@@ -12722,7 +12751,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
       localStorage.setItem("reset_natal_chart", JSON.stringify(data));
       updateChartMemoryUI(data);
 
-      const t = I18N[currentLang] || I18N.pt;
+      const t = I18N[currentLang] || I18N.en;
       const geoEl = document.getElementById("valChartGeoInfo");
       if (geoEl) {
         geoEl.innerHTML = `<strong>${birth.birthCity || 'Local'}</strong> (${birth.birthDate || ''} às ${birth.birthTime || '12:00'}) · Fuso Horário: <strong>${chart.timezone || 'UTC'}</strong>`;
@@ -12804,7 +12833,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   }
 
   function updateChartMemoryUI(data) {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const banner = document.getElementById("activeChartMemoryBanner");
     const details = document.getElementById("txtMemoryDetails");
     const optinBox = document.getElementById("optinChartBox");
@@ -12920,7 +12949,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   function renderNatalWheelSvg(chart, enrichedPlacements, targetSvgId = "natalWheelSvg", targetTooltipId = "wheelTooltip", stageSelector = ".wheel-stage") {
     const svgEl = document.getElementById(targetSvgId);
     if (!svgEl || !chart) return;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     const cx = 300, cy = 300;
     const rOuter = 285;
@@ -13220,7 +13249,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   function renderNatalPlanetRows(enrichedPlacements, targetContainerId = "natalPlanetRows") {
     const container = document.getElementById(targetContainerId);
     if (!container) return;
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
 
     if (!enrichedPlacements || enrichedPlacements.length === 0) {
       container.innerHTML = `<p style="color:var(--text-muted); font-style:italic;">${t.chartLoading || 'A calcular posições planetárias...'}</p>`;
@@ -13287,8 +13316,22 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
 
   async function loadVault() {
     updateUnlocksBadge();
-    if (!authToken) return;
-    const t = I18N[currentLang] || I18N.pt;
+    if (!authToken) {
+      const vaultEl = document.getElementById("vaultList");
+      const t = I18N[currentLang] || I18N.en;
+      if (vaultEl) {
+        vaultEl.innerHTML = `
+          <div style="padding: 20px; border-radius: 14px; border: 1px dashed var(--border); background: var(--vault-card-bg); display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
+            <p style="color: var(--text-muted); margin: 0;">${t.vaultEmpty || "You do not have any unlocked Pushpa Upaya formulas saved on this device yet."}</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn-nav btn-nav-primary" onclick="showNewConsultationView()">✨ Start Free 60s Reading</button>
+              <button type="button" class="btn-nav" onclick="pendingSectionAfterAuth='vault'; openAuthModal('login')">🔐 Log In / Sign Up to Sync Vault</button>
+            </div>
+          </div>`;
+      }
+      return;
+    }
+    const t = I18N[currentLang] || I18N.en;
     try {
       const res = await fetch("/api/user/formulas", {
         headers: { "Authorization": `Bearer ${authToken}` }
@@ -13435,7 +13478,7 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   }
 
   async function loadHistory() {
-    const t = I18N[currentLang] || I18N.pt;
+    const t = I18N[currentLang] || I18N.en;
     const listEl = document.getElementById("historyList");
     let combinedReadings = [];
 
@@ -13660,7 +13703,17 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
 
   function openAuthModal(defaultTab = 'login') {
     const alertEl = document.getElementById("authModalAlert");
-    if (alertEl) alertEl.style.display = "none";
+    if (alertEl) {
+      if (pendingSectionAfterAuth) {
+        alertEl.style.background = "var(--vault-need-bg)";
+        alertEl.style.color = "var(--text-main)";
+        alertEl.style.borderColor = "var(--kesari)";
+        alertEl.innerText = "🔐 Sign in or create a free SOMA·38 account to access your Personal Kundli Hub & Saved Family Charts across devices.";
+        alertEl.style.display = "block";
+      } else {
+        alertEl.style.display = "none";
+      }
+    }
     if (defaultTab === 'whatsapp') {
       openWhatsAppAuthStep('login');
     prefillStickyInputs();
@@ -14646,14 +14699,21 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
           }
         }, 250);
       }
-      if (target) {
+      const wantAuth = urlParams.get("auth") === "1" || target === "login" || target === "auth";
+      if (wantAuth) {
         setTimeout(() => {
-          if (target === "profile" && typeof showProfileHubView === "function") showProfileHubView();
+          if (typeof openAuthModal === "function") openAuthModal("login");
+        }, 220);
+      } else if (target) {
+        setTimeout(() => {
+          if (target === "chart" && typeof showChartSection === "function") showChartSection();
+          else if (target === "profile" && typeof showProfileHubView === "function") showProfileHubView();
           else if (target === "synastry" && typeof showSynastryView === "function") showSynastryView();
           else if (target === "vault" && typeof showVaultView === "function") showVaultView();
+          else if (target === "history" && typeof showHistoryView === "function") showHistoryView();
           else if (target === "faq" && typeof showFaqView === "function") showFaqView();
-          else if (target === "remedy-guide" && typeof openRemedyGuideModal === "function") openRemedyGuideModal();
-        }, 200);
+          else if ((target === "compounding" || target === "remedy-guide") && typeof openCompoundingGuideModal === "function") openCompoundingGuideModal();
+        }, 220);
       }
     } catch(e) { console.error("Router error:", e); }
   }
@@ -14825,5 +14885,6 @@ This action cannot be undone (in full compliance with GDPR Article 17).";
   setTimeout(() => window.updateLiveContextTelemetry(), 400);
 })();
 </script>
+<script src="/soma38-i18n-nav.js"></script>
 </body>
 </html>

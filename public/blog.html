@@ -1550,97 +1550,16 @@
             .modal-content { padding: 24px 18px; }
         }
     </style>
+  <link rel="stylesheet" href="/soma38-nav.css">
 </head>
 <body>
     <div class="shubh-toran-bar">
         ✨ शुभम् भवतु · <strong>SOMA·38 (सोम·३८)</strong> — 100 Indian Emotional Wellness, Lahiri Vedic Kundli &amp; Natural Flower Remedy Guides
     </div>
 
+    <div id="soma38SharedNavbar" data-active-pillar="library"></div>
+
     <div class="container">
-        <!-- Site Header Navigation (Nestled Popover Pillars) -->
-        <nav class="site-nav" aria-label="Primary Navigation">
-            <a href="/" class="brand-link" aria-label="SOMA·38 (सोम·३८) Home">
-                <img src="/soma38_logo_horizontal.png" alt="SOMA·38 (सोम·३८)" class="nav-brand-logo-img">
-            </a>
-            <div class="nav-links">
-                <a href="/" class="cta-nav">✨ Free Reading</a>
-
-                <button type="button" class="nav-trigger-btn" id="blogTriggerKundli" popovertarget="blogMenuKundli">
-                    <span>🪐 Kundli &amp; Match</span>
-                    <span class="nav-caret" aria-hidden="true">▾</span>
-                </button>
-                <div id="blogMenuKundli" popover="auto" class="nav-popover-panel">
-                    <div class="nav-popover-header">Lahiri Jyotish &amp; Synastry</div>
-                    <a href="/?view=profile" class="nav-dropdown-item">
-                        <span class="nav-dropdown-icon" aria-hidden="true">🪐</span>
-                        <span class="nav-dropdown-copy">
-                            <span class="nav-dropdown-title">My Janma Kundli &amp; Transits</span>
-                            <span class="nav-dropdown-desc">Interactive 12-Bhava wheel, natal Lagna &amp; Sade Sati sky check</span>
-                        </span>
-                    </a>
-                    <a href="/?view=synastry" class="nav-dropdown-item">
-                        <span class="nav-dropdown-icon" aria-hidden="true">💑</span>
-                        <span class="nav-dropdown-copy">
-                            <span class="nav-dropdown-title">Kundli Match &amp; Rishta Synastry</span>
-                            <span class="nav-dropdown-desc">Ashta-Koota resonance &amp; relational flower remedies</span>
-                        </span>
-                    </a>
-                </div>
-
-                <button type="button" class="nav-trigger-btn" id="blogTriggerRemedies" popovertarget="blogMenuRemedies">
-                    <span>🌸 Remedies &amp; Vault</span>
-                    <span class="nav-caret" aria-hidden="true">▾</span>
-                </button>
-                <div id="blogMenuRemedies" popover="auto" class="nav-popover-panel">
-                    <div class="nav-popover-header">Pushpa Upaya &amp; Saved Readings</div>
-                    <a href="/?view=vault" class="nav-dropdown-item">
-                        <span class="nav-dropdown-icon" aria-hidden="true">🏺</span>
-                        <span class="nav-dropdown-copy">
-                            <span class="nav-dropdown-title">My Saved Remedies Vault</span>
-                            <span class="nav-dropdown-desc">Your saved flower formulas, somatic practices &amp; journal</span>
-                        </span>
-                    </a>
-                    <a href="/?view=remedy-guide" class="nav-dropdown-item">
-                        <span class="nav-dropdown-icon" aria-hidden="true">🌿</span>
-                        <span class="nav-dropdown-copy">
-                            <span class="nav-dropdown-title">38 Bach Flower Encyclopedia</span>
-                            <span class="nav-dropdown-desc">Complete directory of Dr. Bach's 38 remedies &amp; Graha links</span>
-                        </span>
-                    </a>
-                </div>
-
-                <button type="button" class="nav-trigger-btn active" id="blogTriggerLibrary" popovertarget="blogMenuLibrary">
-                    <span>📚 Wisdom Library</span>
-                    <span class="nav-caret" aria-hidden="true">▾</span>
-                </button>
-                <div id="blogMenuLibrary" popover="auto" class="nav-popover-panel">
-                    <div class="nav-popover-header">Protocols, Guides &amp; Answers</div>
-                    <a href="/blog" class="nav-dropdown-item">
-                        <span class="nav-dropdown-icon" aria-hidden="true">📚</span>
-                        <span class="nav-dropdown-copy">
-                            <span class="nav-dropdown-title">100 Indian Life &amp; Karma Guides</span>
-                            <span class="nav-dropdown-desc">Searchable archive for Sade Sati, family boundaries &amp; burnout</span>
-                        </span>
-                    </a>
-                    <a href="/protocols" class="nav-dropdown-item">
-                        <span class="nav-dropdown-icon" aria-hidden="true">📜</span>
-                        <span class="nav-dropdown-copy">
-                            <span class="nav-dropdown-title">10 Deep Clinical Protocols</span>
-                            <span class="nav-dropdown-desc">Structured step-by-step somatic &amp; astrological blueprints</span>
-                        </span>
-                    </a>
-                    <a href="/?view=faq" class="nav-dropdown-item">
-                        <span class="nav-dropdown-icon" aria-hidden="true">❓</span>
-                        <span class="nav-dropdown-copy">
-                            <span class="nav-dropdown-title">Frequently Asked Questions</span>
-                            <span class="nav-dropdown-desc">How Lahiri Kundli, Gestalt &amp; flower remedies work together</span>
-                        </span>
-                    </a>
-                </div>
-
-                <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Light/Dark Theme">🌙 Theme</button>
-            </div>
-        </nav>
 
         <!-- Hero Section -->
         <header class="blog-hero">
@@ -4131,7 +4050,7 @@
         let searchQuery = "";
 
         function applySavedTheme() {
-            const saved = localStorage.getItem("soma_theme") || "light";
+            const saved = (localStorage.getItem("soma_in_theme") || localStorage.getItem("soma_theme")) || "light";
             document.documentElement.setAttribute("data-theme", saved);
             const btn = document.getElementById("themeBtn");
             if (btn) btn.innerText = saved === "dark" ? "☀️ Light" : "🌙 Dark";
@@ -4279,5 +4198,6 @@
             });
         })();
     </script>
+  <script src="/soma38-i18n-nav.js"></script>
 </body>
 </html>

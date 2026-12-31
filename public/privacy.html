@@ -350,31 +350,14 @@
       text-decoration: underline;
     }
 </style>
+  <link rel="stylesheet" href="/soma38-nav.css">
 </head>
 <body>
 
 <div class="container">
   
   <!-- Navigation Bar -->
-  <nav class="nav-bar">
-    <a href="/" class="logo-container">
-      <span class="logo-mark">RESET</span>
-    </a>
-    <div class="nav-links" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-      <a href="/?view=profile" class="btn-nav">O meu perfil</a>
-      <a href="/?view=synastry" class="btn-nav">Relacionamentos</a>
-      <a href="/?view=vault" class="btn-nav">Fórmulas Adquiridas</a>
-      <a href="/?view=faq" class="btn-nav">FAQ</a>
-      <a href="/blog" class="btn-nav">Blog</a>
-    </div>
-    <div class="nav-actions">
-      <div class="lang-switcher">
-        <button class="lang-btn active" id="btnLangPt" onclick="setPolicyLang('pt')">PT</button>
-        <button class="lang-btn" id="btnLangEn" onclick="setPolicyLang('en')">EN</button>
-      </div>
-      <button class="btn-nav" onclick="toggleTheme()" id="btnThemeToggle">☀️ / 🌙</button>
-    </div>
-  </nav>
+  <div id="soma38SharedNavbar" data-active-pillar="library"></div>
 
   <!-- Legal Navigation Tabs -->
   <div class="legal-tabs">
@@ -681,5 +664,6 @@
     document.getElementById("txtDocSubtitle").innerText = "Transparência, integridade e proteção integral dos seus dados pessoais e consultas no RESET.";
   };
 </script>
+  <script src="/soma38-i18n-nav.js"></script>
 </body>
 </html>
