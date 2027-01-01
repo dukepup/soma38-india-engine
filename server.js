@@ -1226,7 +1226,7 @@ ${itemsXml}
 
   // Always use the Google-authorized callback URI so custom domains (e.g. www.resetbase.pt)
   // never hit Error 400: origin_mismatch or redirect_uri_mismatch!
-  const CANONICAL_GOOGLE_CALLBACK_URI = "https://antigravity-lgwq.onrender.com/api/auth/google/callback";
+  const CANONICAL_GOOGLE_CALLBACK_URI = process.env.GOOGLE_CALLBACK_URI || "https://soma38-india.onrender.com/api/auth/google/callback";
 
   if (req.method === "GET" && url.pathname === "/api/auth/google") {
     const returnOrigin = url.searchParams.get("return_origin") || baseUrl;

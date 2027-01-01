@@ -14172,7 +14172,7 @@ Your deep relationship analysis and joint Pushpa Upaya Bach Flower protocol are 
     } catch (err) {
       if (btn) { btn.innerText = "Confirmar Código Manualmente"; btn.disabled = false; }
       console.error("WhatsApp OTP confirmation error:", err);
-      showAuthError(err.message || "Código incorreto ou expirado. Tente novamente.");
+      showAuthError(err.message || "Invalid or expired code. Please try again.");
     }
   }
 
@@ -14253,7 +14253,7 @@ Your deep relationship analysis and joint Pushpa Upaya Bach Flower protocol are 
 
   async function handleGoogleAccessToken(accessToken) {
     try {
-      showAuthError("A vincular conta Google...");
+      showAuthError("Signing in with Google...");
       const headers = { "Content-Type": "application/json" };
       if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
       const guestBirth = getLocalGuestBirthData();
